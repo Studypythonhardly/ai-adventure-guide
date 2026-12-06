@@ -7,26 +7,26 @@ import { getChapter } from '../lib/progress'
  */
 export function Eli5Box({ badge = '一分钟秒懂', title, what, analogy, soWhat }) {
   return (
-    <div className="card-playful p-5 sm:p-6 bg-white space-y-4">
-      <h2 className="font-display text-lg sm:text-xl font-bold tracking-tight text-[#0A0A0A]">
+    <div className="card-playful p-5 sm:p-6 bg-[#FDFBF7] space-y-4">
+      <h2 className="text-lg sm:text-xl font-bold tracking-tight text-[#1E1B18]">
         {title || badge}
       </h2>
 
       <div className="grid grid-cols-1 gap-2.5 text-sm leading-relaxed">
-        <div className="p-3.5 rounded-lg bg-[#F7F7F8] border border-[#E4E4E7]">
-          <span className="font-semibold text-[#0A0A0A]">核心定义：</span>
-          <span className="text-[#3F3F46]">{what}</span>
+        <div className="p-3.5 rounded-lg bg-[#F4EFE6] border border-[#E3DCD0]">
+          <span className="font-semibold text-[#1E1B18]">核心定义：</span>
+          <span className="text-[#4A443B]">{what}</span>
         </div>
 
-        <div className="p-3.5 rounded-lg bg-[#F7F7F8] border border-[#E4E4E7]">
-          <span className="font-semibold text-[#0A0A0A]">生活比喻：</span>
-          <span className="text-[#3F3F46]">{analogy}</span>
+        <div className="p-3.5 rounded-lg bg-[#F4EFE6] border border-[#E3DCD0]">
+          <span className="font-semibold text-[#1E1B18]">生活比喻：</span>
+          <span className="text-[#4A443B]">{analogy}</span>
         </div>
 
         {soWhat && (
-          <div className="p-3.5 rounded-lg bg-[#ECFDF5]/60 border border-[#A7F3D0]">
-            <span className="font-semibold text-[#065F46]">实用意义：</span>
-            <span className="text-[#064E3B]">{soWhat}</span>
+          <div className="p-3.5 rounded-lg bg-[#E9F2EE] border border-[#C6DDD3]">
+            <span className="font-semibold text-[#2C5545]">实用意义：</span>
+            <span className="text-[#234337]">{soWhat}</span>
           </div>
         )}
       </div>
@@ -112,14 +112,14 @@ export function SectionJumpBar({ items = [], missions = [], isCompleted = false 
   const doneCount = isCompleted ? missions.length : missions.filter((m) => m.done).length
 
   return (
-    <div className="sticky top-[68px] z-20 px-3 py-2 rounded-xl bg-white/95 backdrop-blur border border-[#E4E4E7] shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+    <div className="sticky top-[74px] z-20 px-3 py-2 rounded-xl bg-[#FDFBF7]/95 backdrop-blur border border-[#E3DCD0] shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
       <div className="flex flex-wrap items-center gap-1.5">
         {items.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => scrollToSection(item.id)}
-            className="px-3 py-1 rounded-lg bg-[#F7F7F8] hover:bg-[#0A0A0A] hover:text-white text-xs font-medium text-[#27272A] cursor-pointer transition-colors"
+            className="px-3 py-1 rounded-lg bg-[#F4EFE6] hover:bg-[#2C5545] hover:text-[#F7F4EC] text-xs font-medium text-[#1E1B18] cursor-pointer transition-colors"
           >
             {item.label}
           </button>
@@ -131,11 +131,11 @@ export function SectionJumpBar({ items = [], missions = [], isCompleted = false 
           onClick={() => scrollToSection('chapter-footer')}
           className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer shrink-0 transition-colors tabular-nums ${
             doneCount === missions.length
-              ? 'bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]'
-              : 'bg-[#F7F7F8] text-[#52525B] border-[#E4E4E7] hover:border-[#0A0A0A]'
+              ? 'bg-[#E9F2EE] text-[#2C5545] border-[#C6DDD3]'
+              : 'bg-[#F4EFE6] text-[#625A50] border-[#E3DCD0] hover:border-[#2C5545]'
           }`}
         >
-          {doneCount === missions.length ? '已完成全部任务' : `任务 ${doneCount}/${missions.length}`}
+          {doneCount === missions.length ? '已完成全部练习' : `练习 ${doneCount}/${missions.length}`}
         </button>
       )}
     </div>
