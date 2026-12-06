@@ -6,7 +6,7 @@ import { useMissionFlags } from '../hooks/useMissionFlags'
 import { Dices, Flame, Snowflake, Scissors, AlertTriangle } from 'lucide-react'
 
 const LEGO_COLORS = [
-  'bg-[#EEF0FF] border-[#5B4BFF] text-[#3A2EDB]',
+  'bg-[#E9F2EE] border-[#1F5C45] text-[#1F5C45]',
   'bg-[#FFF0ED] border-[#FF6B57] text-[#C83726]',
   'bg-[#E8FBF3] border-[#10B981] text-[#047857]',
   'bg-[#FEF6E4] border-[#F59E0B] text-[#B45309]',
@@ -76,7 +76,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
       {/* Interactive Lab 1A: Next-Token Prediction */}
       <section id="ch1-lab-token" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-[#1E1B2E]">🎲 词语接龙透视镜 · 温度滑块（Temperature）</h2>
+          <h2 className="text-xl font-black text-[#181512]">🎲 词语接龙透视镜 · 温度滑块（Temperature）</h2>
           <div className="flex flex-wrap gap-2" role="group" aria-label="示例句子">
             {NEXT_TOKEN_SCENARIOS.map((sc, i) => (
               <button
@@ -87,10 +87,10 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
                   setPickedResult(null)
                 }}
                 aria-pressed={scenarioIdx === i}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#1E1B2E] cursor-pointer transition-colors transition-transform ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 border-[#181512] cursor-pointer transition-colors transition-transform ${
                   scenarioIdx === i
-                    ? 'bg-[#5B4BFF] text-white shadow-[2px_2px_0_#1E1B2E]'
-                    : 'bg-white text-[#1E1B2E] hover:bg-[#FFFBF5]'
+                    ? 'bg-[#1F5C45] text-white shadow-xs'
+                    : 'bg-white text-[#181512] hover:bg-[#FAF7F2]'
                 }`}
               >
                 场景 {i + 1}
@@ -100,7 +100,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
         </div>
 
         {/* Prompt sentence box */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#1E1B2E] text-white font-bold text-base sm:text-lg leading-relaxed">
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#181512] text-white font-bold text-base sm:text-lg leading-relaxed">
           <span className="text-[#A5B4FC] text-xs font-extrabold block mb-1">你输入的前半句话：</span>
           <span>{scenario.prefix}</span>
           <span className="inline-block ml-1.5 px-3 py-0.5 rounded-lg bg-[#FF6B57] text-white border border-white/40 animate-pulse">
@@ -109,12 +109,12 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
         </div>
 
         {/* Temperature Slider */}
-        <div className="p-4 rounded-2xl bg-[#FFFBF5] border-2 border-[#1E1B2E]/15 space-y-2">
+        <div className="p-4 rounded-2xl bg-[#FAF7F2] border-2 border-[#181512]/15 space-y-2">
           <div className="flex items-center justify-between text-sm font-extrabold">
             <span className="inline-flex items-center gap-1 text-[#0369A1]">
               <Snowflake className="w-4 h-4" aria-hidden="true" /> 保守稳定 (0.1)
             </span>
-            <label htmlFor="temp-slider" className="px-3 py-0.5 rounded-full bg-white border border-[#1E1B2E] text-xs">
+            <label htmlFor="temp-slider" className="px-3 py-0.5 rounded-full bg-white border border-[#181512] text-xs">
               当前温度 Temperature = <strong>{temperature.toFixed(1)}</strong>
             </label>
             <span className="inline-flex items-center gap-1 text-[#C83726]">
@@ -146,25 +146,25 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
                 key={item.word}
                 className={`p-3 rounded-xl border-2 transition-colors transition-transform ${
                   isPicked
-                    ? 'border-[#5B4BFF] bg-[#EEF0FF] shadow-[2px_2px_0_#5B4BFF]'
-                    : 'border-[#1E1B2E]/10 bg-white'
+                    ? 'border-[#1F5C45] bg-[#E9F2EE] shadow-xs'
+                    : 'border-[#181512]/10 bg-white'
                 }`}
               >
                 <div className="flex items-center justify-between text-sm font-bold mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-[#1E1B2E]">{item.word}</span>
+                    <span className="text-[#181512]">{item.word}</span>
                     <span className="text-[11px] px-2 py-0.5 rounded-full bg-[#F3F4F6] text-[#595470] font-bold">
                       {item.tag}
                     </span>
                   </div>
-                  <span className="font-black text-[#5B4BFF] tabular-nums">{item.prob.toFixed(1)}%</span>
+                  <span className="font-black text-[#1F5C45] tabular-nums">{item.prob.toFixed(1)}%</span>
                 </div>
-                <div className="w-full h-3 bg-[#F3F4F6] rounded-full overflow-hidden border border-[#1E1B2E]/15">
+                <div className="w-full h-3 bg-[#F3F4F6] rounded-full overflow-hidden border border-[#181512]/15">
                   <div
                     className="h-full rounded-full transition-colors transition-transform duration-300"
                     style={{
                       width: `${Math.max(item.prob, 1.5)}%`,
-                      backgroundColor: item.prob > 30 ? '#5B4BFF' : item.prob > 10 ? '#10B981' : '#FF6B57',
+                      backgroundColor: item.prob > 30 ? '#1F5C45' : item.prob > 10 ? '#10B981' : '#FF6B57',
                     }}
                   />
                 </div>
@@ -208,7 +208,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
       {/* Interactive Lab 1B: How AI Counts Text (Token) */}
       <section id="ch1-lab-lego" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-5">
         <div className="space-y-2">
-          <h2 className="text-xl font-black text-[#1E1B2E] flex items-center gap-2">
+          <h2 className="text-xl font-black text-[#181512] flex items-center gap-2">
             <Scissors className="w-5 h-5 text-[#10B981]" aria-hidden="true" /> AI 怎么“看字”、怎么算钱？（秒懂 Token）
           </h2>
           <p className="text-sm text-[#45405C] leading-relaxed">
@@ -229,7 +229,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
               if (e.target.value.trim()) mark('tokenized')
             }}
             placeholder="随便输入一句话，看看 AI 会把它切成几块..."
-            className="w-full p-3.5 rounded-xl border-2 border-[#1E1B2E] bg-[#FFFBF5] text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#5B4BFF]"
+            className="w-full p-3.5 rounded-xl border-2 border-[#181512] bg-[#FAF7F2] text-base font-medium focus:outline-none focus:ring-2 focus:ring-[#1F5C45]"
           />
           <div className="flex flex-wrap gap-2">
             {[
@@ -244,7 +244,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
                   setTokenInput(preset)
                   mark('tokenized')
                 }}
-                className="text-xs px-3 py-1.5 rounded-lg bg-[#F3F4F6] hover:bg-[#EEF0FF] text-[#37334D] font-bold cursor-pointer transition-colors"
+                className="text-xs px-3 py-1.5 rounded-lg bg-[#F3F4F6] hover:bg-[#E9F2EE] text-[#37334D] font-bold cursor-pointer transition-colors"
               >
                 试试：“{preset.slice(0, 14)}...”
               </button>
@@ -253,10 +253,10 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
         </div>
 
         {/* Visual Chunk Output */}
-        <div className="p-4 rounded-2xl bg-[#FFFBF5] border-2 border-dashed border-[#1E1B2E]/30 space-y-3">
+        <div className="p-4 rounded-2xl bg-[#FAF7F2] border-2 border-dashed border-[#181512]/30 space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2 text-xs font-extrabold text-[#595470]">
             <span>你输入了 {tokenInput.length} 个字符 ➔ AI 眼里的切分结果：</span>
-            <span className="px-2.5 py-1 rounded-full bg-[#1E1B2E] text-white">
+            <span className="px-2.5 py-1 rounded-full bg-[#181512] text-white">
               约 {tokens.length} 个词块 (Token)
             </span>
           </div>
@@ -267,7 +267,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
               tokens.map((tok, i) => (
                 <span
                   key={`${tok}-${i}`}
-                  className={`px-2.5 py-1 rounded-lg border-2 font-bold text-sm shadow-[2px_2px_0_rgba(30,27,46,0.15)] ${
+                  className={`px-2.5 py-1 rounded-lg border-2 font-bold text-sm shadow-xs ${
                     LEGO_COLORS[i % LEGO_COLORS.length]
                   }`}
                 >
@@ -279,7 +279,7 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
         </div>
 
         {/* Context Window in Plain Language */}
-        <div className="p-4 rounded-2xl bg-[#EEF0FF]/70 border-2 border-[#5B4BFF]/25 text-sm text-[#2D2A40] leading-relaxed">
+        <div className="p-4 rounded-2xl bg-[#E9F2EE]/70 border-2 border-[#1F5C45]/25 text-sm text-[#2D2A40] leading-relaxed">
           <strong>🧠 顺手秒懂“记性容量（上下文窗口）”：</strong>
           就是 AI 在一次聊天里最多能同时记住多少个词块。以前聊几十句它就会忘掉开头；现在主流 AI 一次能记住一整本书的长度。不过<strong>聊新话题时，还是建议新开一个对话窗口</strong>，免得旧聊天干扰它！
         </div>

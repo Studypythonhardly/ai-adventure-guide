@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Check, ChevronDown, Copy, Menu, Search, X } from 'lucide-react'
+import { Check, ChevronDown, Copy, LockKeyhole, Menu, Search, X } from 'lucide-react'
 import { HomeView } from './chapters/HomeView'
 import GlossaryPage from './chapters/GlossaryPage'
 import { PageUpgradeMotion } from './components/PageUpgradeMotion'
@@ -62,6 +62,15 @@ function App() {
   const [promptCopied, setPromptCopied] = useState(false)
   const [showTemplates, setShowTemplates] = useState(false)
   const [showDeepDive, setShowDeepDive] = useState(false)
+  const [freeBrowse, setFreeBrowse] = useState(() => {
+    try {
+      return window.localStorage.getItem('ai_desk_free_browse') === 'true'
+    } catch {
+      return false
+    }
+  })
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 12)
+  const [routeNotice, setRouteNotice] = useState('')
   const { completedChapters, completedAt, nickname } = progressState
 
   useEffect(() => {
@@ -74,6 +83,21 @@ function App() {
   }, [activeId])
 
   useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 12)
+    updateScrollState()
+    window.addEventListener('scroll', updateScrollState, { passive: true })
+    return () => window.removeEventListener('scroll', updateScrollState)
+  }, [])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ai_desk_free_browse', String(freeBrowse))
+    } catch {
+      // Storage may be unavailable; route state still works for this session.
+    }
+  }, [freeBrowse])
+
+  useEffect(() => {
     if (!mobileMenuOpen) return undefined
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') setMobileMenuOpen(false)
@@ -82,18 +106,33 @@ function App() {
     return () => window.removeEventListener('keydown', closeOnEscape)
   }, [mobileMenuOpen])
 
+  const isStepUnlocked = (id) => {
+    if (freeBrowse || id === 'step1') return true
+    if (id === 'step2') return completedChapters.includes('ch3')
+    if (id === 'step3') return completedChapters.includes('ch4')
+    if (id === 'step4') return completedChapters.includes('ch6')
+    return true
+  }
+
+  const highestUnlockedStep = () => {
+    if (isStepUnlocked('step4')) return 'step4'
+    if (isStepUnlocked('step3')) return 'step3'
+    if (isStepUnlocked('step2')) return 'step2'
+    return 'step1'
+  }
+
   const handleNavigate = (id, prompt) => {
     const resolved = LEGACY_ROUTE_MAP[id] || id
+    if (STEP_NAV.some((step) => step.id === resolved) && !isStepUnlocked(resolved)) {
+      setRouteNotice('这一步还未解锁，先完成当前已开放的学习站点，或开启自由浏览。')
+      navigate(highestUnlockedStep())
+      setMobileMenuOpen(false)
+      return
+    }
+    setRouteNotice('')
     if (prompt) setSelectedPrompt(prompt)
     navigate(resolved)
     setMobileMenuOpen(false)
-  }
-
-  const copySelectedPrompt = async () => {
-    if (await copyText(selectedPrompt)) {
-      setPromptCopied(true)
-      window.setTimeout(() => setPromptCopied(false), 1600)
-    }
   }
 
   const handleComplete = (chapterId) => {
@@ -105,6 +144,20 @@ function App() {
         completedAt: { ...previous.completedAt, [chapterId]: new Date().toISOString() },
       }
     })
+  }
+
+  const completeStep = (stepNumber) => {
+    const chapterId = { 1: 'ch3', 2: 'ch4', 3: 'ch6', 4: 'ch5' }[stepNumber]
+    if (chapterId) handleComplete(chapterId)
+  }
+
+  const toggleFreeBrowse = () => setFreeBrowse((value) => !value)
+
+  const copySelectedPrompt = async () => {
+    if (await copyText(selectedPrompt)) {
+      setPromptCopied(true)
+      window.setTimeout(() => setPromptCopied(false), 1600)
+    }
   }
 
   const setNickname = (name) => setProgressState((previous) => ({ ...previous, nickname: name }))
@@ -120,12 +173,12 @@ function App() {
 
   return (
     <div className="min-h-screen desk-surface text-[#1E1B18]">
-      <header className="sticky top-0 z-40 bg-[#F5EFE3]/88 backdrop-blur-md border-b border-[#1E1B18]/8">
+      <header className={`sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md ${scrolled ? 'border-b border-[#181512]/10' : 'border-b border-transparent'}`}>
         <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="flex shrink-0 items-center gap-3 text-left font-bold tracking-tight cursor-pointer"
+            className="flex shrink-0 items-center gap-3 text-left text-lg font-extrabold tracking-tight cursor-pointer"
             aria-label="回到 AI 实战办公桌首页"
           >
             <span className="w-2.5 h-2.5 rounded-[2px] bg-[#2C5545]" aria-hidden="true" />
@@ -138,12 +191,16 @@ function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`px-3 py-1.5 rounded-lg text-[15px] cursor-pointer transition-colors ${
+                aria-current={activeId === item.id ? 'page' : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm cursor-pointer transition-colors ${
                   activeId === item.id
-                    ? 'font-semibold bg-[#2C5545] text-[#F7F4EC] shadow-xs'
-                    : 'font-medium text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'
+                    ? 'font-semibold bg-[#1F5C45] text-[#FAF7F2]'
+                    : isStepUnlocked(item.id)
+                      ? 'font-medium text-[#5D564E] hover:bg-[#EDE7DE] hover:text-[#181512]'
+                      : 'font-medium text-[#8E877F] hover:bg-[#EDE7DE]'
                 }`}
               >
+                {!isStepUnlocked(item.id) && <LockKeyhole size={14} aria-hidden="true" />}
                 {item.label}
               </button>
             ))}
@@ -154,13 +211,13 @@ function App() {
               type="button"
               onClick={() => handleNavigate('glossary')}
               aria-current={activeId === 'glossary' ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm cursor-pointer transition-colors ${
                 activeId === 'glossary'
-                  ? 'font-semibold bg-[#2C5545] text-[#F7F4EC] shadow-xs'
-                  : 'font-medium bg-[#FDFBF7] border border-[#DDD5C7] text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'
+                  ? 'font-semibold bg-[#1F5C45] text-[#FAF7F2]'
+                  : 'font-medium text-[#5D564E] hover:bg-[#EDE7DE] hover:text-[#181512]'
               }`}
             >
-              <Search className={`w-3.5 h-3.5 ${activeId === 'glossary' ? 'text-[#F7F4EC]' : 'text-[#2C5545]'}`} aria-hidden="true" />
+              <Search className={`h-4 w-4 ${activeId === 'glossary' ? 'text-[#FAF7F2]' : 'text-[#1F5C45]'}`} aria-hidden="true" />
               <span>术语搜索</span>
             </button>
 
@@ -178,7 +235,7 @@ function App() {
 
         {mobileMenuOpen && (
           <nav
-            className="absolute inset-x-0 top-[70px] z-50 flex flex-col gap-1 bg-[#F5EFE3] border-b border-[#1E1B18]/10 px-5 pb-4 lg:hidden"
+            className="absolute inset-x-0 top-[70px] z-50 flex flex-col gap-1 border-b border-[#181512]/10 bg-[#FAF7F2] px-5 pb-4 lg:hidden"
             aria-label="移动端步骤导航"
           >
             {STEP_NAV.map((item) => (
@@ -186,8 +243,9 @@ function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`rounded-lg px-3 py-3 text-left text-[15px] cursor-pointer transition-colors ${activeId === item.id ? 'font-semibold bg-[#2C5545] text-[#F7F4EC]' : 'font-medium text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'}`}
+                className={`inline-flex items-center gap-2 rounded-lg px-3 py-3 text-left text-base cursor-pointer transition-colors ${activeId === item.id ? 'font-semibold bg-[#1F5C45] text-[#FAF7F2]' : 'font-medium text-[#5D564E] hover:bg-[#EDE7DE] hover:text-[#181512]'}`}
               >
+                {!isStepUnlocked(item.id) && <LockKeyhole size={16} aria-hidden="true" />}
                 {item.label}
               </button>
             ))}
@@ -203,8 +261,9 @@ function App() {
         )}
       </header>
 
+      {routeNotice && <p className="fixed right-5 top-[82px] z-50 max-w-sm rounded-lg bg-[#C84B28] px-4 py-3 text-sm text-white shadow-lg" role="status">{routeNotice}</p>}
       <main id="main-content" className="min-h-[calc(100vh-70px)]" tabIndex={-1}>
-        {activeId === 'home' && <HomeView onNavigate={handleNavigate} completedChapters={completedChapters} />}
+        {activeId === 'home' && <HomeView onNavigate={handleNavigate} completedSteps={completedChapters} freeBrowse={freeBrowse} onToggleFreeBrowse={toggleFreeBrowse} />}
         {activeId === 'glossary' && <GlossaryPage onBack={() => handleNavigate('home')} />}
 
         {activeId === 'step1' && (
@@ -214,6 +273,7 @@ function App() {
             goal="不用先啃技术原理。按你手头的日常工作一秒挑出最顺手的 AI 工具，并免费零成本开始第一次对话。"
             next={{ id: 'step2', label: '把要求说清楚' }}
             onNavigate={handleNavigate}
+            onCompleteStep={() => completeStep(1)}
             onOpenGlossary={() => handleNavigate('glossary')}
           >
             <Suspense fallback={<PageLoading />}>
@@ -230,6 +290,7 @@ function App() {
             prev={{ id: 'step1', label: '选对工具' }}
             next={{ id: 'step3', label: '用得稳、不翻车' }}
             onNavigate={handleNavigate}
+            onCompleteStep={() => completeStep(2)}
             onOpenGlossary={() => handleNavigate('glossary')}
           >
             {selectedPrompt && (
@@ -304,6 +365,7 @@ function App() {
             prev={{ id: 'step2', label: '把要求说清楚' }}
             next={{ id: 'step4', label: '做页面和小工具' }}
             onNavigate={handleNavigate}
+            onCompleteStep={() => completeStep(3)}
             onOpenGlossary={() => handleNavigate('glossary')}
           >
             <section className="rounded-xl bg-[#FDFBF7] border border-[#1E1B18]/10 p-5 sm:p-6 shadow-sm space-y-4">
@@ -365,6 +427,7 @@ function App() {
             goal="不用写代码，学会指挥 AI 把普通表格做成高定汇报页，并亲手定制、下载一个双击就能用的个人看板工具。"
             prev={{ id: 'step3', label: '用得稳、不翻车' }}
             onNavigate={handleNavigate}
+            onCompleteStep={() => completeStep(4)}
             onOpenGlossary={() => handleNavigate('glossary')}
           >
             <PageUpgradeMotion />

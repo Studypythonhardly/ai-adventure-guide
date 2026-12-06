@@ -66,11 +66,11 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
   return (
     <section
       id="ch5-board-guide"
-      className="scroll-mt-32 card-playful p-5 sm:p-7 bg-gradient-to-br from-[#EEF0FF] via-[#FFFFFF] to-[#FEF6E4] space-y-5"
+      className="scroll-mt-32 card-playful p-5 sm:p-7 bg-[#FDFBF7] space-y-5"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E1B2E]">
+          <h2 className="text-xl sm:text-2xl font-black text-[#181512]">
             📊 重点实例：业务小白怎么 4 轮“聊”出一个个人看板？
           </h2>
           <p className="text-sm text-[#45405C] mt-1">
@@ -81,7 +81,7 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
           <button
             type="button"
             onClick={onJumpToStudio}
-            className="btn-playful px-4 py-2 rounded-xl bg-[#5B4BFF] text-white text-xs font-black inline-flex items-center gap-1 shrink-0 cursor-pointer"
+            className="btn-playful px-4 py-2 rounded-xl bg-[#1F5C45] text-white text-xs font-black inline-flex items-center gap-1 shrink-0 cursor-pointer"
           >
             <span>下面直接试做</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -103,8 +103,8 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
             }}
             className={`p-3 rounded-xl border-2 text-left cursor-pointer transition-colors transition-transform ${
               roundIdx === idx
-                ? 'bg-[#1E1B2E] text-white border-[#1E1B2E] shadow-[3px_3px_0_#5B4BFF]'
-                : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/20 hover:border-[#1E1B2E]'
+                ? 'bg-[#181512] text-white border-[#181512] shadow-xs'
+                : 'bg-white text-[#181512] border-[#181512]/20 hover:border-[#181512]'
             }`}
           >
             <div className="text-xs font-black">{r.stepName}</div>
@@ -115,7 +115,7 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
       {/* Split View: Left = Plain-Chinese Chat | Right = Live Evolving Mini Board */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch" key={current.round}>
         {/* Left: Human Chat Prompt */}
-        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[#1E1B2E] text-white flex flex-col justify-between space-y-4 animate-pop">
+        <div className="lg:col-span-5 p-4 sm:p-5 rounded-2xl bg-[#181512] text-white flex flex-col justify-between space-y-4 animate-pop">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black text-[#A5B4FC] inline-flex items-center gap-1">
@@ -143,10 +143,10 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
         </div>
 
         {/* Right: Evolving Mini-Board Preview */}
-        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E1B2E] shadow-[4px_4px_0_#1E1B2E] flex flex-col justify-between space-y-3 animate-pop">
+        <div className="lg:col-span-7 p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#181512] shadow-xs flex flex-col justify-between space-y-3 animate-pop">
           <div className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <span className="font-black text-sm text-[#1E1B2E]">
+              <span className="font-black text-sm text-[#181512]">
                 👀 第 {current.round} 轮后，你的个人看板变成了这样：
               </span>
               {f.autoSave && (
@@ -159,8 +159,8 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
             {/* Round 2+: Top Stats Strip */}
             {f.stats && (
               <div className="grid grid-cols-3 gap-2 animate-pop">
-                <div className="p-2 rounded-xl bg-[#EEF0FF] text-center">
-                  <div className="text-base font-black text-[#5B4BFF]">3</div>
+                <div className="p-2 rounded-xl bg-[#E9F2EE] text-center">
+                  <div className="text-base font-black text-[#1F5C45]">3</div>
                   <div className="text-[11px] font-bold text-[#45405C]">总事项</div>
                 </div>
                 <div className="p-2 rounded-xl bg-[#FEF6E4] text-center">
@@ -181,7 +181,7 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
                   type="button"
                   onClick={() => setOnlyHigh(false)}
                   className={`px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
-                    !onlyHigh ? 'bg-[#1E1B2E] text-white border-[#1E1B2E]' : 'bg-[#FFFBF5] text-[#1E1B2E] border-[#1E1B2E]/20'
+                    !onlyHigh ? 'bg-[#181512] text-white border-[#181512]' : 'bg-[#FAF7F2] text-[#181512] border-[#181512]/20'
                   }`}
                 >
                   全部
@@ -190,7 +190,7 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
                   type="button"
                   onClick={() => setOnlyHigh(true)}
                   className={`px-2.5 py-1 rounded-lg font-bold border cursor-pointer ${
-                    onlyHigh ? 'bg-[#FF6B57] text-white border-[#1E1B2E]' : 'bg-[#FFFBF5] text-[#1E1B2E] border-[#1E1B2E]/20'
+                    onlyHigh ? 'bg-[#FF6B57] text-white border-[#181512]' : 'bg-[#FAF7F2] text-[#181512] border-[#181512]/20'
                   }`}
                 >
                   只看「高优」
@@ -203,19 +203,19 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
               {['还没做', '正在做', '做完了'].map((colName, ci) => {
                 const items = visibleCards.filter((c) => c.col === ci)
                 return (
-                  <div key={colName} className="p-2.5 rounded-xl bg-[#FFFBF5] border border-[#1E1B2E]/15 space-y-2">
-                    <div className="text-xs font-black text-[#1E1B2E]">{colName}</div>
+                  <div key={colName} className="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#181512]/15 space-y-2">
+                    <div className="text-xs font-black text-[#181512]">{colName}</div>
                     {items.map((card) => (
-                      <div key={card.id} className="p-2 rounded-lg bg-white border border-[#1E1B2E]/15 space-y-1.5">
-                        <div className="text-xs font-bold text-[#1E1B2E] leading-snug">{card.text}</div>
+                      <div key={card.id} className="p-2 rounded-lg bg-white border border-[#181512]/15 space-y-1.5">
+                        <div className="text-xs font-bold text-[#181512] leading-snug">{card.text}</div>
                         <div className="flex items-center justify-between gap-1">
                           {f.filter && (
-                            <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#EEF0FF] text-[#5B4BFF]">
+                            <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#E9F2EE] text-[#1F5C45]">
                               {card.tag}
                             </span>
                           )}
                           {f.moveBtn && (
-                            <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#1E1B2E] text-white">
+                            <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-[#181512] text-white">
                               → 下一栏
                             </span>
                           )}
@@ -230,13 +230,13 @@ export function PersonalBoardGuide({ onJumpToStudio }) {
           </div>
 
           {/* Next Round Button */}
-          <div className="flex items-center justify-between pt-2 border-t border-[#1E1B2E]/10 text-xs font-bold text-[#595470]">
+          <div className="flex items-center justify-between pt-2 border-t border-[#181512]/10 text-xs font-bold text-[#595470]">
             <span>{current.goal}</span>
             {roundIdx < ITERATION_ROUNDS.length - 1 && (
               <button
                 type="button"
                 onClick={() => setRoundIdx((i) => i + 1)}
-                className="px-3 py-1 rounded-lg bg-[#5B4BFF] text-white font-black cursor-pointer shrink-0"
+                className="px-3 py-1 rounded-lg bg-[#1F5C45] text-white font-black cursor-pointer shrink-0"
               >
                 看第 {roundIdx + 2} 轮怎么改 →
               </button>

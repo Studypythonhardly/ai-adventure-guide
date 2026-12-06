@@ -130,7 +130,7 @@ export function UseCaseLibrary() {
       {filteredCases.length === 0 ? (
         <div className="card-playful p-10 text-center space-y-2">
           <div className="text-4xl" aria-hidden="true">🔍</div>
-          <div className="font-black text-base text-[#1E1B2E]">
+          <div className="font-black text-base text-[#181512]">
             {onlyFavs ? '你还没有收藏任何案例哦！' : '暂时没搜到这个关键词'}
           </div>
           <p className="text-xs sm:text-sm text-[#595470]">
@@ -155,7 +155,7 @@ export function UseCaseLibrary() {
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="w-11 h-11 rounded-2xl bg-[#FFFBF5] border-2 border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E] flex items-center justify-center text-2xl shrink-0"
+                        className="w-11 h-11 rounded-2xl bg-[#FAF7F2] border-2 border-[#181512] shadow-xs flex items-center justify-center text-2xl shrink-0"
                         aria-hidden="true"
                       >
                         {item.emoji}
@@ -164,7 +164,7 @@ export function UseCaseLibrary() {
                         <span className="inline-block text-[11px] font-black px-2 py-0.5 rounded-full bg-[#E8FBF3] text-[#047857] border border-[#10B981]/40">
                           ⚡ {item.timeCompare}
                         </span>
-                        <h2 className="font-black text-base text-[#1E1B2E] mt-1 leading-snug">
+                        <h2 className="font-black text-base text-[#181512] mt-1 leading-snug">
                           {item.title}
                         </h2>
                       </div>
@@ -178,7 +178,7 @@ export function UseCaseLibrary() {
                       className={`p-2 rounded-xl border-2 cursor-pointer transition-colors transition-transform shrink-0 ${
                         isFav
                           ? 'bg-[#FEF6E4] border-[#F59E0B] text-[#B45309]'
-                          : 'bg-white border-[#1E1B2E]/15 text-[#6B6685] hover:border-[#1E1B2E]'
+                          : 'bg-white border-[#181512]/15 text-[#6B6685] hover:border-[#181512]'
                       }`}
                       title={isFav ? '取消收藏' : '收藏常用案例'}
                     >
@@ -193,7 +193,7 @@ export function UseCaseLibrary() {
                   </p>
 
                   {/* Why AI really can do it */}
-                  <div className="p-3.5 rounded-xl bg-[#EEF0FF]/70 border-2 border-[#5B4BFF]/20 text-xs sm:text-sm text-[#2D2A40] leading-relaxed">
+                  <div className="p-3.5 rounded-xl bg-[#E9F2EE]/70 border-2 border-[#1F5C45]/20 text-xs sm:text-sm text-[#2D2A40] leading-relaxed">
                     <strong>💡 AI 怎么帮忙：</strong>
                     {item.wowProof}
                   </div>
@@ -204,7 +204,7 @@ export function UseCaseLibrary() {
                     {item.tools.map((t) => (
                       <span
                         key={t}
-                        className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFFBF5] border border-[#1E1B2E]/25 text-[#1E1B2E]"
+                        className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#181512]/25 text-[#181512]"
                       >
                         {t}
                       </span>
@@ -213,13 +213,13 @@ export function UseCaseLibrary() {
                 </div>
 
                 {/* Expandable Copy-Ready Prompt Drawer */}
-                <div className="pt-2 border-t border-[#1E1B2E]/10 space-y-2.5">
+                <div className="pt-2 border-t border-[#181512]/10 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setExpandedId(isOpen ? null : item.id)}
                       aria-expanded={isOpen}
-                      className="text-xs font-black text-[#5B4BFF] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                      className="text-xs font-black text-[#1F5C45] hover:underline inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>{isOpen ? '收起提示词模板' : '✨ 查看现成提示词模板'}</span>
                       {isOpen ? (
@@ -232,7 +232,7 @@ export function UseCaseLibrary() {
                     <button
                       type="button"
                       onClick={() => handleCopyPrompt(item.id, item.prompt)}
-                      className="btn-playful px-3 py-1.5 rounded-xl bg-[#1E1B2E] text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
+                      className="btn-playful px-3 py-1.5 rounded-xl bg-[#181512] text-white text-xs font-black inline-flex items-center gap-1 cursor-pointer"
                     >
                       {isCopied ? (
                         <>
@@ -249,7 +249,7 @@ export function UseCaseLibrary() {
                   </div>
 
                   {isOpen && (
-                    <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3.5 rounded-xl bg-[#1E1B2E] text-[#F8FAFC] animate-pop">
+                    <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3.5 rounded-xl bg-[#181512] text-[#F8FAFC] animate-pop">
                       {item.prompt}
                     </pre>
                   )}

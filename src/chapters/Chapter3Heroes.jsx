@@ -40,10 +40,10 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
       />
 
       {/* Interactive Matchmaker Widget */}
-      <section id="ch3-matchmaker" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-gradient-to-br from-[#E8FBF3] via-[#FFFFFF] to-[#EEF0FF] space-y-4">
+      <section id="ch3-matchmaker" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-[#FDFBF7] space-y-4">
         <div className="flex items-center gap-2">
-          <Compass className="w-6 h-6 text-[#5B4BFF]" aria-hidden="true" />
-          <h2 className="text-xl font-black text-[#1E1B2E]">🎯 “帮我选 AI！” 场景匹配器</h2>
+          <Compass className="w-6 h-6 text-[#1F5C45]" aria-hidden="true" />
+          <h2 className="text-xl font-black text-[#181512]">🎯 “帮我选 AI！” 场景匹配器</h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" role="group" aria-label="生活问题列表">
@@ -58,8 +58,8 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
               aria-pressed={selectedTask === t.id}
               className={`p-3.5 rounded-xl border-2 text-left text-xs sm:text-sm font-extrabold cursor-pointer transition-colors transition-transform ${
                 selectedTask === t.id
-                  ? 'bg-[#5B4BFF] text-white border-[#1E1B2E] shadow-[3px_3px_0_#1E1B2E]'
-                  : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/20 hover:border-[#1E1B2E]'
+                  ? 'bg-[#1F5C45] text-white border-[#181512] shadow-xs'
+                  : 'bg-white text-[#181512] border-[#181512]/20 hover:border-[#181512]'
               }`}
             >
               {t.label}
@@ -68,13 +68,13 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
         </div>
 
         {activeTask && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E1B2E] shadow-[3px_3px_0_#1E1B2E] animate-pop" key={activeTask.id}>
+          <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#181512] shadow-xs animate-pop" key={activeTask.id}>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="text-xs font-black text-[#595470]">🏆 推荐组合：</span>
               {activeTask.recommended.map((name) => (
                 <span
                   key={name}
-                  className="px-3 py-1 rounded-full bg-[#FEF6E4] text-[#92400E] border-2 border-[#1E1B2E] text-xs font-black"
+                  className="px-3 py-1 rounded-full bg-[#FEF6E4] text-[#92400E] border-2 border-[#181512] text-xs font-black"
                 >
                   ✨ {name}
                 </span>
@@ -122,7 +122,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
       {/* Filter Tabs */}
       <section id="ch3-cards" className="scroll-mt-32 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-black text-[#1E1B2E] flex items-center gap-2">
+          <h2 className="text-2xl font-black text-[#181512] flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-[#10B981]" aria-hidden="true" /> 代表性 AI 工具卡牌
           </h2>
           <div className="flex flex-wrap gap-2" role="group" aria-label="模型分类筛选">
@@ -135,10 +135,10 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
                   if (f.id !== 'all') mark('filtered')
                 }}
                 aria-pressed={filter === f.id}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#1E1B2E] cursor-pointer transition-colors transition-transform ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#181512] cursor-pointer transition-colors transition-transform ${
                   filter === f.id
-                    ? 'bg-[#1E1B2E] text-white shadow-[2px_2px_0_#10B981]'
-                    : 'bg-white text-[#1E1B2E] hover:bg-[#FFFBF5]'
+                    ? 'bg-[#181512] text-white shadow-xs'
+                    : 'bg-white text-[#181512] hover:bg-[#FAF7F2]'
                 }`}
               >
                 {f.label}
@@ -155,25 +155,25 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
                     <span
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl border-2 border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E]"
+                      className="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl border-2 border-[#181512] shadow-xs"
                       style={{ backgroundColor: `${hero.color}18` }}
                       aria-hidden="true"
                     >
                       {hero.emoji}
                     </span>
                     <div>
-                      <h3 className="font-black text-base text-[#1E1B2E] leading-tight">{hero.name}</h3>
+                      <h3 className="font-black text-base text-[#181512] leading-tight">{hero.name}</h3>
                       <div className="text-xs font-extrabold mt-0.5" style={{ color: hero.color }}>
                         {hero.nickname}
                       </div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#F3F4F6] text-[#37334D] border border-[#1E1B2E]/20 shrink-0">
+                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-[#F3F4F6] text-[#37334D] border border-[#181512]/20 shrink-0">
                     {hero.region}
                   </span>
                 </div>
 
-                <p className="text-xs font-bold text-[#1E1B2E] bg-[#FFFBF5] p-2.5 rounded-xl border border-[#1E1B2E]/10">
+                <p className="text-xs font-bold text-[#181512] bg-[#FAF7F2] p-2.5 rounded-xl border border-[#181512]/10">
                   “{hero.tagline}”
                 </p>
 
@@ -183,7 +183,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
                 </p>
 
                 <div>
-                  <div className="text-xs font-black text-[#1E1B2E] mb-1.5">🔥 典型擅长场景：</div>
+                  <div className="text-xs font-black text-[#181512] mb-1.5">🔥 典型擅长场景：</div>
                   <ul className="space-y-1 text-xs text-[#37334D]">
                     {hero.bestFor.map((b) => (
                       <li key={b} className="flex items-start gap-1.5">
@@ -218,7 +218,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
                 </div>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#EEF0FF]/70 border border-[#5B4BFF]/20 text-xs text-[#2D2A40]">
+              <div className="p-3 rounded-xl bg-[#E9F2EE]/70 border border-[#1F5C45]/20 text-xs text-[#2D2A40]">
                 <strong>💡 小白上手小技巧：</strong> {hero.beginnerTip}
               </div>
             </article>
@@ -228,17 +228,17 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
 
       {/* Evergreen Evaluation Principles */}
       <section className="card-playful p-5 sm:p-6 bg-[#FEF6E4]/70 space-y-3">
-        <h2 className="text-lg font-black text-[#1E1B2E] flex items-center gap-2">
+        <h2 className="text-lg font-black text-[#181512] flex items-center gap-2">
           <Lightbulb className="w-5 h-5 text-[#B45309]" aria-hidden="true" /> 模型几个月就换代，怎么选才不会过时？
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-[#37334D]">
-          <div className="p-3.5 rounded-xl bg-white border border-[#1E1B2E]/15">
+          <div className="p-3.5 rounded-xl bg-white border border-[#181512]/15">
             <strong>1. 拿真问题同台比试：</strong>别光看宣传分，把你手头最常干的 1 件活同时发给 2 个 AI，谁更懂你一眼便知。
           </div>
-          <div className="p-3.5 rounded-xl bg-white border border-[#1E1B2E]/15">
+          <div className="p-3.5 rounded-xl bg-white border border-[#181512]/15">
             <strong>2. 先看模态与记忆上限：</strong>传整本书/长视频看上下文窗口，做海报/短片找专门的视觉模型，别让文字模型硬干图像活。
           </div>
-          <div className="p-3.5 rounded-xl bg-white border border-[#1E1B2E]/15">
+          <div className="p-3.5 rounded-xl bg-white border border-[#181512]/15">
             <strong>3. 敏感内容看隐私条款：</strong>公司机密或个人隐私优先选企业合规版或本地开源模型，不在公共免费窗口裸奔。
           </div>
         </div>

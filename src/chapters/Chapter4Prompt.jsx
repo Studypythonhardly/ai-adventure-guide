@@ -19,7 +19,7 @@ const SKILL_CARTRIDGES = [
     id: 'eli5',
     name: '🧒 大白话科普技能包',
     tag: '本教程正在使用！',
-    color: '#5B4BFF',
+    color: '#1F5C45',
     inside: '内置规范：① 先判断听众是谁 → ② 一句话说清本质 → ③ 举生活比喻 → ④ 严禁堆砌晦涩黑话',
     userSays: '“解释一下什么是通货膨胀”',
     withoutSkill: '通货膨胀是指在信用货币制度下，流通中的货币数量超过经济实际需要而引起的货币贬值和物价水平全面持续上涨现象。',
@@ -127,7 +127,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
       {/* Interactive Prompt Alchemy Lab */}
       <section id="ch4-alchemy" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-[#1E1B2E]">四要素提问对照台 · 点亮 4 个提问要素对比效果</h2>
+          <h2 className="text-xl font-black text-[#181512]">四要素提问对照台 · 点亮 4 个提问要素对比效果</h2>
           <div className="flex flex-wrap gap-2" role="group" aria-label="提问场景">
             {PROMPT_SCENARIOS.map((sc, i) => (
               <button
@@ -138,10 +138,10 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
                   toggleAll(false)
                 }}
                 aria-pressed={scenarioIdx === i}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#1E1B2E] cursor-pointer transition-colors transition-transform ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-[#181512] cursor-pointer transition-colors transition-transform ${
                   scenarioIdx === i
-                    ? 'bg-[#8B5CF6] text-white shadow-[2px_2px_0_#1E1B2E]'
-                    : 'bg-white text-[#1E1B2E] hover:bg-[#FFFBF5]'
+                    ? 'bg-[#8B5CF6] text-white shadow-xs'
+                    : 'bg-white text-[#181512] hover:bg-[#FAF7F2]'
                 }`}
               >
                 <span aria-hidden="true">{sc.emoji}</span> {sc.title}
@@ -183,8 +183,8 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
                   aria-pressed={on}
                   className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-colors transition-transform ${
                     on
-                      ? 'border-[#1E1B2E] text-white shadow-[3px_3px_0_#1E1B2E] -translate-y-0.5'
-                      : 'border-[#1E1B2E]/20 bg-[#FFFBF5] text-[#1E1B2E] hover:border-[#1E1B2E]'
+                      ? 'border-[#181512] text-white shadow-xs -translate-y-0.5'
+                      : 'border-[#181512]/20 bg-[#FAF7F2] text-[#181512] hover:border-[#181512]'
                   }`}
                   style={on ? { backgroundColor: m.color } : undefined}
                 >
@@ -208,7 +208,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
         {/* Live Side-by-Side Comparison */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* Your Prompt */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#1E1B2E] text-white flex flex-col justify-between space-y-3">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#181512] text-white flex flex-col justify-between space-y-3">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-black text-[#A5B4FC] inline-flex items-center gap-1">
@@ -247,16 +247,16 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
                 ? 'bg-[#E8FBF3] border-[#10B981]'
                 : outputLevel === 0
                 ? 'bg-[#FFF0ED] border-[#FF6B57]'
-                : 'bg-[#FFFBF5] border-[#1E1B2E]/25'
+                : 'bg-[#FAF7F2] border-[#181512]/25'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="text-xs font-black text-[#1E1B2E]">🤖 AI 回复效果示意</span>
-              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white border border-[#1E1B2E]/20">
+              <span className="text-xs font-black text-[#181512]">🤖 AI 回复效果示意</span>
+              <span className="text-xs font-black px-2.5 py-0.5 rounded-full bg-white border border-[#181512]/20">
                 {['🥱 模板套话', '🙂 勉强能用', '👍 靠谱实习生', '👑 贴心老手'][outputLevel]}
               </span>
             </div>
-            <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-[#1E1B2E] bg-white/85 p-3.5 rounded-xl border border-[#1E1B2E]/10">
+            <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-[#181512] bg-white/85 p-3.5 rounded-xl border border-[#181512]/10">
               {simulatedReply}
             </pre>
           </div>
@@ -297,7 +297,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
 
       {/* Interactive Lab 4B: Prompt Diagnosis Clinic */}
       <section id="ch4-clinic" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-5">
-        <h2 className="text-xl font-black text-[#1E1B2E] flex items-center gap-2">
+        <h2 className="text-xl font-black text-[#181512] flex items-center gap-2">
           常见提问诊断：这 3 句提问分别最缺哪一项？
         </h2>
 
@@ -306,9 +306,9 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
             const picked = diagAnswers[item.id]
             const isCorrect = picked === item.answer
             return (
-              <div key={item.id} className="p-4 rounded-2xl bg-[#FFFBF5] border-2 border-[#1E1B2E]/15 space-y-3">
+              <div key={item.id} className="p-4 rounded-2xl bg-[#FAF7F2] border-2 border-[#181512]/15 space-y-3">
                 <div className="text-xs font-black text-[#595470]">病例 #{idx + 1} · 某同事发给 AI 的原话：</div>
-                <div className="p-3 rounded-xl bg-white border border-[#1E1B2E]/20 font-bold text-sm text-[#1E1B2E]">
+                <div className="p-3 rounded-xl bg-white border border-[#181512]/20 font-bold text-sm text-[#181512]">
                   “{item.prompt}”
                 </div>
                 <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`病例 ${idx + 1} 最缺哪块积木`}>
@@ -324,9 +324,9 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
                         className={`px-3.5 py-1.5 rounded-xl text-xs font-black border-2 cursor-pointer transition-colors transition-transform ${
                           selected
                             ? key === item.answer
-                              ? 'bg-[#10B981] text-white border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E]'
-                              : 'bg-[#FF6B57] text-white border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E]'
-                            : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/25 hover:border-[#1E1B2E]'
+                              ? 'bg-[#10B981] text-white border-[#181512] shadow-xs'
+                              : 'bg-[#FF6B57] text-white border-[#181512] shadow-xs'
+                            : 'bg-white text-[#181512] border-[#181512]/25 hover:border-[#181512]'
                         }`}
                       >
                         {BLOCK_LABEL_MAP[key]}
@@ -361,13 +361,13 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
 
       {/* 3 Bonus Pro Tricks */}
       <section className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-[#1E1B2E] flex items-center gap-2">
+        <h2 className="text-xl sm:text-2xl font-black text-[#181512] flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-[#8B5CF6]" aria-hidden="true" /> 顺手带走 3 个进阶追问技巧
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="card-playful p-5 space-y-2">
             <div className="text-2xl" aria-hidden="true">📝</div>
-            <h3 className="font-black text-base text-[#1E1B2E]">技巧 1：给它打个样（Few-Shot）</h3>
+            <h3 className="font-black text-base text-[#181512]">技巧 1：给它打个样（Few-Shot）</h3>
             <p className="text-xs sm:text-sm text-[#45405C] leading-relaxed">
               不知道怎么形容你想要的风格？直接贴 1~2 段你喜欢的范文，说一句：
               <strong>“请参考上面这两段的语气和排版，帮我写一篇新的。”</strong> 比空口解释管用得多！
@@ -375,7 +375,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
           </div>
           <div className="card-playful p-5 space-y-2">
             <div className="text-2xl" aria-hidden="true">🧩</div>
-            <h3 className="font-black text-base text-[#1E1B2E]">技巧 2：让它“先打草稿”（思维链）</h3>
+            <h3 className="font-black text-base text-[#181512]">技巧 2：让它“先打草稿”（思维链）</h3>
             <p className="text-xs sm:text-sm text-[#45405C] leading-relaxed">
               遇到算账、做规划、对比利弊题，在最后加上一句：
               <strong>“别急着给结论，请一步一步列出你的推导过程再回答。”</strong> 复杂题准确率明显更高！
@@ -383,7 +383,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
           </div>
           <div className="card-playful p-5 space-y-2">
             <div className="text-2xl" aria-hidden="true">🔍</div>
-            <h3 className="font-black text-base text-[#1E1B2E]">技巧 3：让 AI 先挑自己的刺</h3>
+            <h3 className="font-black text-base text-[#181512]">技巧 3：让 AI 先挑自己的刺</h3>
             <p className="text-xs sm:text-sm text-[#45405C] leading-relaxed">
               拿到第一版结果不满意？直接追问：
               <strong>“请站在挑剔读者的角度，找出你刚才回答里的 3 个缺点，再按改进意见重写一版。”</strong>
@@ -393,12 +393,12 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
       </section>
 
       {/* Interactive AI Skill Workflow Playground */}
-      <section id="ch4-skill" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-gradient-to-br from-[#EEF0FF] via-[#FFFFFF] to-[#E8FBF3] space-y-5">
+      <section id="ch4-skill" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-[#FDFBF7] space-y-5">
         <div>
-          <span className="inline-block px-3 py-1 rounded-full bg-[#1E1B2E] text-white text-xs font-black mb-1.5">
+          <span className="inline-block px-3 py-1 rounded-full bg-[#181512] text-white text-xs font-black mb-1.5">
             进阶必懂：AI Skill（可复用工作流）
           </span>
-          <h2 className="text-xl sm:text-2xl font-black text-[#1E1B2E]">
+          <h2 className="text-xl sm:text-2xl font-black text-[#181512]">
             每次都要重写一大段要求太累？用可复用工作流（Skill）！
           </h2>
           <p className="text-xs sm:text-sm text-[#45405C] mt-1 leading-relaxed">
@@ -421,8 +421,8 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
                 aria-pressed={selected}
                 className={`p-3.5 rounded-2xl border-2 text-left cursor-pointer transition-colors transition-transform ${
                   selected
-                    ? 'text-white border-[#1E1B2E] shadow-[3px_3px_0_#1E1B2E] -translate-y-0.5'
-                    : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/20 hover:border-[#1E1B2E]'
+                    ? 'text-white border-[#181512] shadow-xs -translate-y-0.5'
+                    : 'bg-white text-[#181512] border-[#181512]/20 hover:border-[#181512]'
                 }`}
                 style={selected ? { backgroundColor: sk.color } : undefined}
               >
@@ -436,10 +436,10 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
         </div>
 
         {/* Before vs After Skill Comparison */}
-        <div className="p-4 rounded-2xl bg-white border-2 border-[#1E1B2E]/15 space-y-3 animate-pop" key={activeSkill.id}>
+        <div className="p-4 rounded-2xl bg-white border-2 border-[#181512]/15 space-y-3 animate-pop" key={activeSkill.id}>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-black text-[#1E1B2E]">💬 你只说了一句省事的话：{activeSkill.userSays}</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#3A2EDB] font-bold">
+            <span className="font-black text-[#181512]">💬 你只说了一句省事的话：{activeSkill.userSays}</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#E9F2EE] text-[#1F5C45] font-bold">
               {activeSkill.inside}
             </span>
           </div>
@@ -459,15 +459,15 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
 
         {/* Golden 3-Way Comparison: Prompt vs Skill vs MCP */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <div className="p-3.5 rounded-xl bg-[#FFFBF5] border-2 border-[#1E1B2E]/15">
+          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border-2 border-[#181512]/15">
             <div className="font-black text-[#6D28D9] mb-1">✨ Prompt（提示词）</div>
             <div className="text-[#45405C] leading-relaxed">临时口头交代一次活儿，适合随手提问、单次沟通。</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#FFFBF5] border-2 border-[#5B4BFF]/35">
-            <div className="font-black text-[#5B4BFF] mb-1">🧩 Skill（技能包）</div>
+          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border-2 border-[#1F5C45]/35">
+            <div className="font-black text-[#1F5C45] mb-1">🧩 Skill（技能包）</div>
             <div className="text-[#45405C] leading-relaxed">给 AI 准备的<strong>专业 SOP 秘籍</strong>，让好方法反复复用、团队共享！</div>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#FFFBF5] border-2 border-[#10B981]/35">
+          <div className="p-3.5 rounded-xl bg-[#FAF7F2] border-2 border-[#10B981]/35">
             <div className="font-black text-[#047857] mb-1">🔌 MCP（模型上下文协议）</div>
             <div className="text-[#45405C] leading-relaxed">给 AI 接上的<strong>标准化插座</strong>，让它能连接日历、表格、代码库读写数据！</div>
           </div>

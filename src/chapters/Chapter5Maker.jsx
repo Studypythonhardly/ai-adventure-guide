@@ -245,8 +245,8 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
             aria-pressed={projectId === p.id}
             className={`p-4 rounded-2xl border-2 text-left cursor-pointer transition-colors transition-transform ${
               projectId === p.id
-                ? 'bg-[#1E1B2E] text-white border-[#1E1B2E] shadow-[4px_4px_0_#EC4899]'
-                : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/25 hover:border-[#1E1B2E]'
+                ? 'bg-[#181512] text-white border-[#181512] shadow-xs'
+                : 'bg-white text-[#181512] border-[#181512]/25 hover:border-[#181512]'
             }`}
           >
             <div className="text-2xl mb-1" aria-hidden="true">{p.emoji}</div>
@@ -262,7 +262,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Plain-Chinese AI Instruction Panel */}
         <div className="lg:col-span-5 card-playful p-5 space-y-5">
-          <h2 className="font-black text-lg text-[#1E1B2E] flex items-center gap-1.5">
+          <h2 className="font-black text-lg text-[#181512] flex items-center gap-1.5">
             <Wand2 className="w-5 h-5 text-[#EC4899]" aria-hidden="true" /> 定制指令
           </h2>
 
@@ -282,12 +282,12 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                   aria-pressed={themeId === t.id}
                   className={`px-3 py-2 rounded-xl border-2 text-xs font-extrabold flex items-center gap-2 cursor-pointer ${
                     themeId === t.id
-                      ? 'border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E] bg-[#FFFBF5]'
-                      : 'border-[#1E1B2E]/15 bg-white'
+                      ? 'border-[#181512] shadow-xs bg-[#FAF7F2]'
+                      : 'border-[#181512]/15 bg-white'
                   }`}
                 >
                   <span
-                    className="w-4 h-4 rounded-full border border-[#1E1B2E] shrink-0"
+                    className="w-4 h-4 rounded-full border border-[#181512] shrink-0"
                     style={{ backgroundColor: t.accent }}
                     aria-hidden="true"
                   />
@@ -310,8 +310,8 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                       onClick={() => handleApplyBoardPreset(bp.id)}
                       className={`py-2 px-2 rounded-xl border-2 text-xs font-black cursor-pointer transition-colors transition-transform ${
                         boardPresetId === bp.id
-                          ? 'bg-[#5B4BFF] text-white border-[#1E1B2E]'
-                          : 'bg-white text-[#1E1B2E] border-[#1E1B2E]/20 hover:border-[#1E1B2E]'
+                          ? 'bg-[#1F5C45] text-white border-[#181512]'
+                          : 'bg-white text-[#181512] border-[#181512]/20 hover:border-[#181512]'
                       }`}
                     >
                       {bp.label}
@@ -330,7 +330,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setBoardTitle(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm font-bold focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm font-bold focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
               <div>
@@ -344,13 +344,13 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     onChange={(e) => setNewCardText(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAddBoardCard()}
                     placeholder="如：整理本周产品数据"
-                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm focus:outline-none focus:border-[#5B4BFF]"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm focus:outline-none focus:border-[#1F5C45]"
                   />
                   <select
                     aria-label="选择所属列"
                     value={newCardCol}
                     onChange={(e) => setNewCardCol(Number(e.target.value))}
-                    className="px-2 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-xs font-bold bg-white"
+                    className="px-2 py-2 rounded-xl border-2 border-[#181512]/25 text-xs font-bold bg-white"
                   >
                     {boardCols.map((c, idx) => (
                       <option key={c} value={idx}>
@@ -383,7 +383,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setWheelTitle(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm font-bold focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm font-bold focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
               <div>
@@ -397,7 +397,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     onChange={(e) => setNewFood(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAddFood()}
                     placeholder="比如：潮汕牛肉火锅"
-                    className="flex-1 px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm focus:outline-none focus:border-[#5B4BFF]"
+                    className="flex-1 px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm focus:outline-none focus:border-[#1F5C45]"
                   />
                   <button
                     type="button"
@@ -424,7 +424,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setPomoTitle(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm font-bold focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm font-bold focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
               <div>
@@ -447,8 +447,8 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                       aria-pressed={pomoMinutes === m && pomoMode === 'focus'}
                       className={`flex-1 py-1.5 rounded-xl border-2 text-xs font-black cursor-pointer ${
                         pomoMinutes === m && pomoMode === 'focus'
-                          ? 'bg-[#5B4BFF] text-white border-[#1E1B2E]'
-                          : 'bg-white border-[#1E1B2E]/20'
+                          ? 'bg-[#1F5C45] text-white border-[#181512]'
+                          : 'bg-white border-[#181512]/20'
                       }`}
                     >
                       {m}分钟
@@ -472,7 +472,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setCardTitle(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm font-bold focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm font-bold focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
               <div>
@@ -487,7 +487,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setCardMessage(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
               <div>
@@ -501,15 +501,15 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                     setCardSender(e.target.value)
                     mark('customized')
                   }}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#1E1B2E]/25 text-sm font-bold focus:outline-none focus:border-[#5B4BFF]"
+                  className="w-full px-3 py-2 rounded-xl border-2 border-[#181512]/25 text-sm font-bold focus:outline-none focus:border-[#1F5C45]"
                 />
               </div>
             </div>
           )}
 
           {/* Extra Magic Toggle */}
-          <label className="flex items-center justify-between p-3 rounded-xl bg-[#FFFBF5] border-2 border-[#1E1B2E]/15 cursor-pointer">
-            <span className="text-xs font-extrabold text-[#1E1B2E]">🎊 加上“撒花彩带庆祝特效”</span>
+          <label className="flex items-center justify-between p-3 rounded-xl bg-[#FAF7F2] border-2 border-[#181512]/15 cursor-pointer">
+            <span className="text-xs font-extrabold text-[#181512]">🎊 加上“撒花彩带庆祝特效”</span>
             <input
               type="checkbox"
               checked={enableConfetti}
@@ -535,7 +535,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
             <button
               type="button"
               onClick={handleCopyPrompt}
-              className="w-full btn-playful py-2.5 px-4 rounded-2xl bg-white text-[#1E1B2E] font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#EEF0FF]"
+              className="w-full btn-playful py-2.5 px-4 rounded-2xl bg-white text-[#181512] font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer hover:bg-[#E9F2EE]"
             >
               {copiedPrompt ? (
                 <Check className="w-4 h-4 text-[#10B981]" aria-hidden="true" />
@@ -556,7 +556,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
         {/* Right: REAL LIVE WORKING PREVIEW */}
         <div className="lg:col-span-7 card-playful overflow-hidden">
           {/* Browser Top Bar */}
-          <div className="px-4 py-2.5 bg-[#1E1B2E] text-white flex items-center justify-between text-xs font-bold">
+          <div className="px-4 py-2.5 bg-[#181512] text-white flex items-center justify-between text-xs font-bold">
             <div className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-[#FF6B57]" aria-hidden="true" />
               <span className="w-3 h-3 rounded-full bg-[#F59E0B]" aria-hidden="true" />
@@ -600,7 +600,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                       className="p-2.5 rounded-xl border-2 text-center"
                       style={{
                         backgroundColor: theme.card,
-                        borderColor: isDark ? theme.accent : '#1E1B2E',
+                        borderColor: isDark ? theme.accent : '#181512',
                       }}
                     >
                       <div className="text-lg font-black" style={{ color: theme.accent }}>
@@ -621,7 +621,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                         className="p-3 rounded-2xl border-2 space-y-2"
                         style={{
                           backgroundColor: theme.card,
-                          borderColor: isDark ? theme.accent : '#1E1B2E',
+                          borderColor: isDark ? theme.accent : '#181512',
                         }}
                       >
                         <div className="text-xs font-black flex items-center justify-between">
@@ -676,8 +676,8 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                 className="w-full max-w-md p-6 rounded-3xl border-3 text-center space-y-4"
                 style={{
                   backgroundColor: theme.card,
-                  borderColor: isDark ? theme.accent : '#1E1B2E',
-                  boxShadow: `6px 6px 0 ${isDark ? theme.accent : '#1E1B2E'}`,
+                  borderColor: isDark ? theme.accent : '#181512',
+                  boxShadow: `6px 6px 0 ${isDark ? theme.accent : '#181512'}`,
                 }}
               >
                 <h3 className="text-xl font-black">🎲 {wheelTitle}</h3>
@@ -734,8 +734,8 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                 className="w-full max-w-md p-7 rounded-3xl border-3 text-center space-y-5"
                 style={{
                   backgroundColor: theme.card,
-                  borderColor: isDark ? theme.accent : '#1E1B2E',
-                  boxShadow: `6px 6px 0 ${isDark ? theme.accent : '#1E1B2E'}`,
+                  borderColor: isDark ? theme.accent : '#181512',
+                  boxShadow: `6px 6px 0 ${isDark ? theme.accent : '#181512'}`,
                 }}
               >
                 <h3 className="text-xl font-black">🍅 {pomoTitle}</h3>
@@ -809,7 +809,7 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
                 className="w-full max-w-md p-7 rounded-3xl border-3 text-center space-y-4"
                 style={{
                   backgroundColor: theme.card,
-                  borderColor: isDark ? theme.accent : '#1E1B2E',
+                  borderColor: isDark ? theme.accent : '#181512',
                   boxShadow: `8px 8px 0 ${theme.accent}`,
                 }}
               >

@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --desk-top: #F5EFE3;
-  --desk-mid: #E8DFCE;
-  --desk-edge: #D7CCB7;
-  --ink-primary: #1E1B18;
-  --ink-secondary: #625A50;
-  --ink-muted: #8C8275;
-  --spruce: #2C5545;
-  --spruce-hover: #224336;
-  --brass: #B88E4A;
-  --vermilion: #BE452A;
-  --paper: #FDFBF7;
-  --paper-subtle: #F4EFE6;
-  --border-warm: rgba(30, 27, 24, 0.10);
-  --bg-canvas: var(--desk-mid);
+  --desk-top: #FAF7F2;
+  --desk-mid: #FAF7F2;
+  --desk-edge: #E8E0D6;
+  --ink-primary: #181512;
+  --ink-secondary: #5D564E;
+  --ink-muted: #81796F;
+  --spruce: #1F5C45;
+  --spruce-hover: #174734;
+  --brass: #C84B28;
+  --vermilion: #C84B28;
+  --paper: #FFFFFF;
+  --paper-subtle: #F2EDE6;
+  --border-warm: rgba(24, 21, 18, 0.10);
+  --bg-canvas: var(--desk-top);
   --bg-surface: var(--paper);
   --bg-subtle: var(--paper-subtle);
   --accent: var(--spruce);
@@ -40,6 +40,12 @@ body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg-canvas);
     color: var(--ink-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .desk-surface {
+    background-color: #FAF7F2;
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.82), transparent 58%);
   }
 
   /* 高对比度选中样式：浅底与深底代码块上都清晰可读 */
@@ -385,7 +391,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* ===== Warm Physical Desk (Direction 1 — 98-point Tactile Craft) ===== */
+/* Legacy physical-desk layout styles are no longer used by the dialogue workshop. */
 .desk-home {
   max-width: 1400px;
   margin: 0 auto;

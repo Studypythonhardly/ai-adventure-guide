@@ -80,13 +80,13 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
       {activeTab === 'safety' && (
         <section className="space-y-4 no-print animate-pop">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <h2 className="text-xl font-black text-[#1E1B2E] flex items-center gap-2">
+            <h2 className="text-xl font-black text-[#181512] flex items-center gap-2">
               <ShieldAlert className="w-6 h-6 text-[#FF6B57]" aria-hidden="true" /> 用 AI 必背 {SAFETY_RULES.length} 条防坑与合规法则
             </h2>
             <button
               type="button"
               onClick={() => setActiveTab('grad')}
-              className="btn-playful px-4 py-2 rounded-xl bg-[#5B4BFF] text-white text-xs font-black cursor-pointer"
+              className="btn-playful px-4 py-2 rounded-xl bg-[#1F5C45] text-white text-xs font-black cursor-pointer"
             >
               去毕业挑战 →
             </button>
@@ -96,13 +96,13 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
               <div key={rule.title} className="card-playful p-5 space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="w-10 h-10 rounded-xl flex items-center justify-center text-xl border-2 border-[#1E1B2E]"
+                    className="w-10 h-10 rounded-xl flex items-center justify-center text-xl border-2 border-[#181512]"
                     style={{ backgroundColor: `${rule.color}20` }}
                     aria-hidden="true"
                   >
                     {rule.emoji}
                   </span>
-                  <h3 className="font-black text-base text-[#1E1B2E]">{rule.title}</h3>
+                  <h3 className="font-black text-base text-[#181512]">{rule.title}</h3>
                 </div>
                 <p className="text-sm text-[#45405C] leading-relaxed">{rule.eli5}</p>
               </div>
@@ -125,10 +125,10 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
 
       {/* TAB 2: Graduation Challenge & Certificate */}
       {activeTab === 'grad' && (
-        <section className="card-playful p-5 sm:p-8 bg-gradient-to-br from-[#EEF0FF] via-[#FFFFFF] to-[#FEF6E4] space-y-6 print-section animate-pop">
+        <section className="card-playful p-5 sm:p-8 bg-[#FDFBF7] space-y-6 print-section animate-pop">
           <div className="no-print">
-            <h2 className="text-xl sm:text-2xl font-black text-[#1E1B2E] flex items-center gap-2">
-              <GraduationCap className="w-6 h-6 text-[#5B4BFF]" aria-hidden="true" />
+            <h2 className="text-xl sm:text-2xl font-black text-[#181512] flex items-center gap-2">
+              <GraduationCap className="w-6 h-6 text-[#1F5C45]" aria-hidden="true" />
               终极毕业挑战（答对 4/{GRADUATION_QUIZ.length} 题解锁证书）
             </h2>
           </div>
@@ -137,8 +137,8 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
             {GRADUATION_QUIZ.map((q, idx) => {
               const chosen = answers[q.id]
               return (
-                <div key={q.id} className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#1E1B2E]/15 space-y-3">
-                  <div className="font-black text-sm sm:text-base text-[#1E1B2E]">
+                <div key={q.id} className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#181512]/15 space-y-3">
+                  <div className="font-black text-sm sm:text-base text-[#181512]">
                     {idx + 1}. {q.question}
                   </div>
                   <div className="space-y-2" role="group" aria-label={`毕业挑战第 ${idx + 1} 题`}>
@@ -160,8 +160,8 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                               : showWrong
                               ? 'bg-[#FFF0ED] border-[#FF6B57] text-[#9A3412]'
                               : isSelected
-                              ? 'bg-[#EEF0FF] border-[#5B4BFF] text-[#3A2EDB]'
-                              : 'bg-[#FFFBF5] border-[#1E1B2E]/15 text-[#37334D] hover:border-[#1E1B2E]'
+                              ? 'bg-[#E9F2EE] border-[#1F5C45] text-[#1F5C45]'
+                              : 'bg-[#FAF7F2] border-[#181512]/15 text-[#37334D] hover:border-[#181512]'
                           }`}
                         >
                           <span>{opt}</span>
@@ -172,7 +172,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                     })}
                   </div>
                   {submitted && (
-                    <div className="text-xs text-[#45405C] bg-[#FFFBF5] p-2.5 rounded-lg border border-[#1E1B2E]/10">
+                    <div className="text-xs text-[#45405C] bg-[#FAF7F2] p-2.5 rounded-lg border border-[#181512]/10">
                       💡 {q.feedback}
                     </div>
                   )}
@@ -187,7 +187,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                 type="button"
                 onClick={handleSubmitQuiz}
                 disabled={!allAnswered}
-                className="btn-playful px-7 py-3.5 rounded-2xl bg-[#5B4BFF] text-white font-black text-base cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+                className="btn-playful px-7 py-3.5 rounded-2xl bg-[#1F5C45] text-white font-black text-base cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               >
                 🎓 提交答卷，领取毕业证书
               </button>
@@ -198,13 +198,13 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                   setSubmitted(false)
                   setAnswers({})
                 }}
-                className="btn-playful px-5 py-2.5 rounded-xl bg-white text-[#1E1B2E] font-extrabold text-sm cursor-pointer"
+                className="btn-playful px-5 py-2.5 rounded-xl bg-white text-[#181512] font-extrabold text-sm cursor-pointer"
               >
                 🔄 重新挑战
               </button>
             )}
             {submitted && (
-              <span className="text-sm font-black text-[#1E1B2E]" role="status">
+              <span className="text-sm font-black text-[#181512]" role="status">
                 成绩：{correctCount} / {GRADUATION_QUIZ.length}{' '}
                 {passed ? '🎉 恭喜毕业！' : '💪 答对 4 题即可拿证书！'}
               </span>
@@ -214,7 +214,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
           {(passed || isCompleted) && (
             <div className="mt-6 space-y-4 animate-pop">
               <div className="flex flex-wrap items-center gap-3 no-print">
-                <label htmlFor="cert-nickname" className="text-xs font-black text-[#1E1B2E]">
+                <label htmlFor="cert-nickname" className="text-xs font-black text-[#181512]">
                   ✍️ 证书署名：
                 </label>
                 <input
@@ -223,7 +223,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                   maxLength={24}
                   onChange={(e) => setNickname(e.target.value)}
                   placeholder="输入你的名字"
-                  className="px-3.5 py-2 rounded-xl border-2 border-[#1E1B2E] bg-white text-sm font-black focus:outline-none focus:ring-2 focus:ring-[#5B4BFF]"
+                  className="px-3.5 py-2 rounded-xl border-2 border-[#181512] bg-white text-sm font-black focus:outline-none focus:ring-2 focus:ring-[#1F5C45]"
                 />
                 <button
                   type="button"
@@ -234,15 +234,15 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
                 </button>
               </div>
 
-              <div className="print-certificate p-7 sm:p-10 rounded-3xl bg-white border-4 border-[#1E1B2E] shadow-[8px_8px_0_#5B4BFF] text-center space-y-4 relative overflow-hidden">
-                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#FEF6E4] border-2 border-[#1E1B2E] text-xs font-black text-[#92400E]">
+              <div className="print-certificate p-7 sm:p-10 rounded-3xl bg-white border-4 border-[#181512] shadow-xs text-center space-y-4 relative overflow-hidden">
+                <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#FEF6E4] border-2 border-[#181512] text-xs font-black text-[#92400E]">
                   <Award className="w-4 h-4 text-[#F59E0B]" aria-hidden="true" /> HONORARY CERTIFICATE
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-[#1E1B2E]">
+                <h3 className="text-2xl sm:text-3xl font-black text-[#181512]">
                   🏆 AI 奇妙漫游指南 · 荣誉毕业证书
                 </h3>
                 <p className="text-sm sm:text-base text-[#45405C]">兹证明</p>
-                <div className="text-3xl sm:text-4xl font-black text-[#5B4BFF] underline decoration-wavy decoration-[#FF6B57] underline-offset-8">
+                <div className="text-3xl sm:text-4xl font-black text-[#1F5C45] underline decoration-wavy decoration-[#FF6B57] underline-offset-8">
                   {nickname.trim() || '勇敢的 AI 探险家'}
                 </div>
                 <p className="text-sm sm:text-base text-[#37334D] max-w-xl mx-auto leading-relaxed pt-2">

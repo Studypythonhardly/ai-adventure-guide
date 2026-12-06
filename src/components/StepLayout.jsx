@@ -8,6 +8,7 @@ export function StepLayout({
   prev,
   next,
   onNavigate,
+  onCompleteStep = () => {},
   onOpenGlossary,
   children,
 }) {
@@ -61,7 +62,10 @@ export function StepLayout({
         {next ? (
           <button
             type="button"
-            onClick={() => onNavigate(next.id)}
+            onClick={() => {
+              onCompleteStep()
+              onNavigate(next.id)
+            }}
             className="px-5 py-2.5 rounded-lg bg-[#2C5545] hover:bg-[#224336] text-[#F7F4EC] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <span>下一步：{next.label}</span>
@@ -70,8 +74,11 @@ export function StepLayout({
         ) : (
           <button
             type="button"
-            onClick={() => onNavigate('home')}
-            className="px-5 py-2.5 rounded-lg bg-[#2C5545] hover:bg-[#224336] text-[#F7F4EC] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            onClick={() => {
+              onCompleteStep()
+              onNavigate('home')
+            }}
+            className="px-5 py-2.5 rounded-lg bg-[#1F5C45] hover:bg-[#174734] text-[#FAF7F2] text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <span>学完了，回到办公桌自由体验</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
