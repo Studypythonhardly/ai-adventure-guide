@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { CheckCircle2, Circle, Lock, XCircle } from 'lucide-react'
-import { getChapter } from '../lib/progress'
 
 /**
  * 三段式结构化核心卡片：一句话懂它 / 生活比喻 / 与你的关系
@@ -112,7 +111,7 @@ export function SectionJumpBar({ items = [], missions = [], isCompleted = false 
   const doneCount = isCompleted ? missions.length : missions.filter((m) => m.done).length
 
   return (
-    <div className="sticky top-[74px] z-20 px-3 py-2 rounded-xl bg-[#FDFBF7]/95 backdrop-blur border border-[#E3DCD0] shadow-sm flex flex-wrap items-center justify-between gap-2 no-print">
+    <div className="px-3 py-2 rounded-xl bg-[#FDFBF7] border border-[#E3DCD0] flex flex-wrap items-center justify-between gap-2 no-print">
       <div className="flex flex-wrap items-center gap-1.5">
         {items.map((item) => (
           <button
@@ -146,34 +145,33 @@ export function SectionJumpBar({ items = [], missions = [], isCompleted = false 
  * 关卡底部：任务清单 + 打卡按钮 + 下一课
  */
 export function ChapterFooterNav({ chapterId, isCompleted, onComplete, nextLabel, onNext, missions = [] }) {
-  const xpReward = getChapter(chapterId)?.xp ?? 0
   const doneCount = missions.filter((m) => m.done).length
   const allDone = doneCount === missions.length
   const canComplete = !isCompleted && allDone
 
+  if (missions.length === 0 && !onNext) return null
+
   return (
     <section
       id="chapter-footer"
-      className="mt-10 scroll-mt-32 rounded-xl bg-[#F7F7F8] border border-[#E4E4E7] p-5 sm:p-6 space-y-4"
-      aria-label="本课任务与打卡"
+      className="mt-8 scroll-mt-32 rounded-xl bg-[#F4EFE6] border border-[#E3DCD0] p-5 space-y-4"
+      aria-label="本节动手清单"
     >
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-2.5">
-          <h2 className="text-sm font-semibold text-[#0A0A0A]">
-            {isCompleted
-              ? '本课已完成'
-              : `本课互动任务（${doneCount}/${missions.length}）· 完成后可获 +${xpReward} XP`}
+          <h2 className="text-sm font-semibold text-[#1E1B18]">
+            {isCompleted ? '本节动手练习已全部完成' : `本节动手练习（${doneCount}/${missions.length}）`}
           </h2>
           {missions.length > 0 && (
             <ul className="space-y-1.5">
               {missions.map((m) => (
                 <li key={m.id} className="flex items-start gap-2 text-xs sm:text-sm">
                   {m.done || isCompleted ? (
-                    <CheckCircle2 className="w-4 h-4 mt-0.5 text-[#059669] shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 mt-0.5 text-[#2C5545] shrink-0" aria-hidden="true" />
                   ) : (
-                    <Circle className="w-4 h-4 mt-0.5 text-[#A1A1AA] shrink-0" aria-hidden="true" />
+                    <Circle className="w-4 h-4 mt-0.5 text-[#9A9286] shrink-0" aria-hidden="true" />
                   )}
-                  <span className={m.done || isCompleted ? 'text-[#065F46] font-medium' : 'text-[#52525B]'}>
+                  <span className={m.done || isCompleted ? 'text-[#2C5545] font-medium' : 'text-[#5E574D]'}>
                     {m.label}
                     <span className="sr-only">{m.done || isCompleted ? '（已完成）' : '（未完成）'}</span>
                   </span>
@@ -183,24 +181,24 @@ export function ChapterFooterNav({ chapterId, isCompleted, onComplete, nextLabel
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {!isCompleted && (
+          {!isCompleted && missions.length > 0 && (
             <button
               type="button"
               onClick={() => onComplete(chapterId)}
               disabled={!canComplete}
-              className="px-5 py-2.5 rounded-lg bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm cursor-pointer inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-[#2C5545] hover:bg-[#224336] text-[#F7F4EC] font-semibold text-xs sm:text-sm cursor-pointer inline-flex items-center gap-1.5 transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
             >
               {!canComplete && <Lock className="w-3.5 h-3.5" aria-hidden="true" />}
-              <span>完成打卡 (+{xpReward} XP)</span>
+              <span>标记本节已完成</span>
             </button>
           )}
           {onNext && (
             <button
               type="button"
               onClick={onNext}
-              className="px-5 py-2.5 rounded-lg bg-[#0A0A0A] hover:bg-[#27272A] text-white font-semibold text-sm cursor-pointer transition-colors"
+              className="px-4 py-2 rounded-lg bg-[#1E1B18] hover:bg-[#332E29] text-[#F7F4EC] font-semibold text-xs sm:text-sm cursor-pointer transition-colors"
             >
-              {nextLabel || '下一课 →'}
+              {nextLabel || '继续下一步 →'}
             </button>
           )}
         </div>

@@ -29,16 +29,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
 
   return (
     <div className="space-y-8 animate-pop">
-      {/* Header */}
-      <div className="flex items-center gap-3.5 pb-1">
-        <span
-          className="w-10 h-10 rounded-lg bg-[#F7F7F8] border border-[#E4E4E7] flex items-center justify-center font-mono text-xs font-semibold text-[#52525B] shrink-0"
-          aria-hidden="true"
-        >
-          03
-        </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0A0A0A]">主流 AI 英雄图鉴</h1>
-      </div>
+      {/* Header omitted: StepLayout provides the unified Step 1 title */}
 
       <SectionJumpBar
         items={[

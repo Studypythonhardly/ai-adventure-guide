@@ -147,7 +147,7 @@ export function HomeView({ onNavigate }) {
             <input type="range" min="0" max={DURATION} step="10" value={timeline.time} aria-label="处理进度" aria-valuetext={`${(timeline.time / 1000).toFixed(1)} 秒，共 4.5 秒`} onChange={(event) => setTimeline({ time: Number(event.target.value), playing: false })} />
             <span className="processor-time">{(timeline.time / 1000).toFixed(1)} / 4.5s</span>
           </div>
-          <button type="button" className="desk-primary bg-[#2C5545]" onClick={() => onNavigate('ask', selected.promptSample)}>看怎么问出这个结果<ArrowRight size={17} aria-hidden="true" /></button>
+          <button type="button" className="desk-primary bg-[#2C5545]" onClick={() => onNavigate('step1', selected.promptSample)}>从第一步开始：选对工具<ArrowRight size={17} aria-hidden="true" /></button>
           <p className="sr-only" role="status">{selected.title}：{timeline.time >= DURATION ? '处理完成' : frame.scanning ? '正在扫描' : '正在整理结果'}</p>
         </div>
 

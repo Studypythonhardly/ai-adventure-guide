@@ -1,14 +1,7 @@
-import { useState, useMemo } from 'react'
+import { useState } from 'react'
 import { GLOSSARY_TERMS, SAFETY_RULES, GRADUATION_QUIZ, CONTENT_UPDATED_AT } from '../data/courseData'
 import { celebrate } from '../lib/browser'
-import { Search, ShieldAlert, GraduationCap, Award, CheckCircle2, XCircle, Printer } from 'lucide-react'
-
-const CATEGORIES = ['全部', '核心原理', '2026 前沿', '实用技巧', '行业常识', '避坑必懂']
-const AUDIENCES = [
-  { id: 'kid5', label: '🧒 5岁小朋友版' },
-  { id: 'beginner', label: '🧑 零基础小白版' },
-  { id: 'worker', label: '💼 职场实用版' },
-]
+import { ShieldAlert, GraduationCap, Award, CheckCircle2, XCircle, Printer } from 'lucide-react'
 
 function formatCertDate(isoStr) {
   const d = isoStr ? new Date(isoStr) : new Date()
@@ -20,10 +13,7 @@ function formatCertDate(isoStr) {
 }
 
 export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNickname, graduatedAt }) {
-  const [activeTab, setActiveTab] = useState('glossary') // 'glossary' | 'safety' | 'grad'
-  const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('全部')
-  const [audience, setAudience] = useState('kid5')
+  const [activeTab, setActiveTab] = useState('safety') // 'safety' | 'grad'
 
   const [answers, setAnswers] = useState({})
   const [submitted, setSubmitted] = useState(false)
@@ -39,19 +29,6 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
   const toggleRedaction = (id) => {
     setRedactedFields((current) => (current.includes(id) ? current : [...current, id]))
   }
-
-  const filteredTerms = useMemo(() => {
-    return GLOSSARY_TERMS.filter((t) => {
-      const matchCat = category === '全部' || t.category === category
-      const q = search.trim().toLowerCase()
-      const matchSearch =
-        !q ||
-        t.term.toLowerCase().includes(q) ||
-        t.oneLiner.toLowerCase().includes(q) ||
-        t.audiences[audience].toLowerCase().includes(q)
-      return matchCat && matchSearch
-    })
-  }, [search, category, audience])
 
   const correctCount = GRADUATION_QUIZ.reduce(
     (acc, q) => (answers[q.id] === q.correct ? acc + 1 : acc),
@@ -70,27 +47,17 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
 
   return (
     <div className="space-y-6 animate-pop">
-      {/* Header */}
-      <div className="flex items-center gap-3.5 pb-1 no-print">
-        <span
-          className="w-10 h-10 rounded-lg bg-[#F7F7F8] border border-[#E4E4E7] flex items-center justify-center font-mono text-xs font-semibold text-[#52525B] shrink-0"
-          aria-hidden="true"
-        >
-          06
-        </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#0A0A0A]">AI 黑话翻译局 & 毕业典礼</h1>
-      </div>
+      {/* Header omitted: StepLayout provides the unified Step 3 title */}
 
-      {/* 3-Tab Switcher */}
+      {/* 2-Tab Switcher */}
       <div
-        className="sticky top-[68px] z-20 p-1 rounded-xl bg-white/95 backdrop-blur border border-[#E4E4E7] grid grid-cols-3 gap-1 no-print"
+        className="p-1 rounded-xl bg-[#FDFBF7] border border-[#E3DCD0] grid grid-cols-2 gap-1 no-print"
         role="tablist"
-        aria-label="第 6 关内容切换"
+        aria-label="核查与自测切换"
       >
         {[
-          { id: 'glossary', label: `黑话词典 (${GLOSSARY_TERMS.length})` },
-          { id: 'safety', label: `防坑法则 (${SAFETY_RULES.length})` },
-          { id: 'grad', label: isCompleted ? '毕业证书 ✓' : '毕业考 & 领证' },
+          { id: 'safety', label: `防坑与打码演练 (${SAFETY_RULES.length})` },
+          { id: 'grad', label: isCompleted ? '结业证书 ✓' : '5 题自测与领证' },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -100,8 +67,8 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
             onClick={() => setActiveTab(tab.id)}
             className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition-colors ${
               activeTab === tab.id
-                ? 'bg-[#0A0A0A] text-white'
-                : 'bg-transparent text-[#52525B] hover:bg-[#F7F7F8] hover:text-[#0A0A0A]'
+                ? 'bg-[#2C5545] text-[#F7F4EC]'
+                : 'bg-transparent text-[#625A50] hover:bg-[#F4EFE6] hover:text-[#1E1B18]'
             }`}
           >
             {tab.label}
@@ -109,96 +76,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
         ))}
       </div>
 
-      {/* TAB 1: ELI5 Glossary */}
-      {activeTab === 'glossary' && (
-        <section className="card-playful p-5 sm:p-7 space-y-5 no-print animate-pop">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <h2 className="text-lg sm:text-xl font-black text-[#1E1B2E]">📖 AI 黑话翻译局</h2>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="讲解档位切换">
-              {AUDIENCES.map((a) => (
-                <button
-                  type="button"
-                  key={a.id}
-                  onClick={() => setAudience(a.id)}
-                  aria-pressed={audience === a.id}
-                  className={`px-3 py-1.5 rounded-xl border-2 text-xs font-black cursor-pointer transition-colors transition-transform ${
-                    audience === a.id
-                      ? 'bg-[#5B4BFF] text-white border-[#1E1B2E] shadow-[2px_2px_0_#1E1B2E]'
-                      : 'bg-[#FFFBF5] text-[#1E1B2E] border-[#1E1B2E]/25 hover:border-[#1E1B2E]'
-                  }`}
-                >
-                  {a.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row gap-3">
-            <div className="relative flex-1">
-              <label htmlFor="glossary-search" className="sr-only">
-                搜索 AI 术语
-              </label>
-              <Search className="w-4 h-4 text-[#6B6685] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
-              <input
-                id="glossary-search"
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="搜术语（Token、RAG、MCP、Agent、Skill、Lean、幻觉）..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border-2 border-[#1E1B2E]/25 bg-[#FFFBF5] text-sm font-medium focus:outline-none focus:border-[#5B4BFF]"
-              />
-            </div>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label="术语分类筛选">
-              {CATEGORIES.map((c) => (
-                <button
-                  type="button"
-                  key={c}
-                  onClick={() => setCategory(c)}
-                  aria-pressed={category === c}
-                  className={`px-3 py-2 rounded-xl text-xs font-extrabold border-2 cursor-pointer transition-colors transition-transform ${
-                    category === c
-                      ? 'bg-[#1E1B2E] text-white border-[#1E1B2E]'
-                      : 'bg-white text-[#37334D] border-[#1E1B2E]/15 hover:border-[#1E1B2E]'
-                  }`}
-                >
-                  {c}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredTerms.map((item) => (
-              <article
-                key={item.id}
-                className="p-4 rounded-2xl bg-[#FFFBF5] border-2 border-[#1E1B2E]/20 hover:border-[#1E1B2E] transition-colors transition-transform space-y-2.5"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="text-2xl" aria-hidden="true">{item.emoji}</span>
-                    <h3 className="font-black text-base text-[#1E1B2E]">{item.term}</h3>
-                  </div>
-                  <span className="text-[11px] font-black px-2 py-0.5 rounded-full bg-white border border-[#1E1B2E]/20 text-[#595470] shrink-0">
-                    {item.category}
-                  </span>
-                </div>
-
-                <div className="text-xs font-extrabold text-[#5B4BFF]">{item.oneLiner}</div>
-
-                <div className="p-3 rounded-xl bg-white border border-[#1E1B2E]/10 text-xs sm:text-sm text-[#37334D] leading-relaxed">
-                  {item.audiences[audience]}
-                </div>
-              </article>
-            ))}
-          </div>
-
-          {filteredTerms.length === 0 && (
-            <div className="text-center py-8 text-sm text-[#595470]">没有搜到相关词条，换个关键词试试吧！</div>
-          )}
-        </section>
-      )}
-
-      {/* TAB 2: Safety Rules */}
+      {/* TAB 1: Safety Rules */}
       {activeTab === 'safety' && (
         <section className="space-y-4 no-print animate-pop">
           <div className="flex items-center justify-between flex-wrap gap-2">
@@ -245,7 +123,7 @@ export function Chapter6Glossary({ isCompleted, onComplete, nickname = '', setNi
         </section>
       )}
 
-      {/* TAB 3: Graduation Challenge & Certificate */}
+      {/* TAB 2: Graduation Challenge & Certificate */}
       {activeTab === 'grad' && (
         <section className="card-playful p-5 sm:p-8 bg-gradient-to-br from-[#EEF0FF] via-[#FFFFFF] to-[#FEF6E4] space-y-6 print-section animate-pop">
           <div className="no-print">
