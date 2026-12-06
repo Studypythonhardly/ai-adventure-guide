@@ -5,10 +5,10 @@ import { useMissionFlags } from '../hooks/useMissionFlags'
 import { Compass, Sparkles, Lightbulb } from 'lucide-react'
 
 const FILTERS = [
-  { id: 'all', label: `🌟 全部英雄 (${AI_HEROES.length})` },
-  { id: 'allround', label: '🌍 海外通用模型' },
-  { id: 'domestic', label: '🇨🇳 国内主流模型' },
-  { id: 'creative', label: '🎬 视频与造物工具' },
+  { id: 'all', label: `所有模型 (${AI_HEROES.length})` },
+  { id: 'allround', label: '海外通用模型' },
+  { id: 'domestic', label: '国内主流模型' },
+  { id: 'creative', label: '视频与造物工具' },
 ]
 
 export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
@@ -23,7 +23,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
 
   const missions = [
     { id: 'matchmaker', label: '在“帮我选 AI”匹配器里点击查看另一个生活问题', done: Boolean(flags.matchmaker) },
-    { id: 'filtered', label: '用分类按钮筛选一次英雄卡牌', done: Boolean(flags.filtered) },
+    { id: 'filtered', label: '用分类按钮筛选一次模型卡片', done: Boolean(flags.filtered) },
     { id: 'checkpoint', label: '答对底部的选型通关小测', done: Boolean(flags.checkpoint) },
   ]
 
@@ -125,7 +125,7 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
           <h2 className="text-2xl font-black text-[#1E1B2E] flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-[#10B981]" aria-hidden="true" /> 代表性 AI 工具卡牌
           </h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="英雄分类筛选">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="模型分类筛选">
             {FILTERS.map((f) => (
               <button
                 type="button"
