@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { Eli5Box, CheckpointQuiz, ChapterFooterNav, SectionJumpBar } from '../components/Eli5Card'
+import { Eli5Box, CheckpointQuiz, ChapterFooterNav } from '../components/Eli5Card'
 import { NEXT_TOKEN_SCENARIOS, CHECKPOINTS } from '../data/courseData'
 import { softmaxWithTemperature, sampleIndex, simulateTokenize } from '../lib/llmDemo'
 import { useMissionFlags } from '../hooks/useMissionFlags'
@@ -62,16 +62,6 @@ export function Chapter1Brain({ isCompleted, onComplete, onNext }) {
       <div className="pb-1">
         <h2 className="text-xl sm:text-2xl font-bold text-[#1E1B18]">深入原理：AI 为什么有时会一本正经地胡说？</h2>
       </div>
-
-      <SectionJumpBar
-        items={[
-          { id: 'ch1-lab-token', label: '🎲 词语接龙与温度' },
-          { id: 'ch1-lab-lego', label: '✂️ AI 怎么看字 (Token)' },
-          { id: 'chapter-footer', label: '✅ 通关任务' },
-        ]}
-        missions={missions}
-        isCompleted={isCompleted}
-      />
 
       {/* ELI5 Core */}
       <Eli5Box

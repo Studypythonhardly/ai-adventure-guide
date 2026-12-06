@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eli5Box, CheckpointQuiz, ChapterFooterNav, SectionJumpBar } from '../components/Eli5Card'
+import { Eli5Box, CheckpointQuiz, ChapterFooterNav } from '../components/Eli5Card'
 import { AI_HEROES, MATCHMAKER_TASKS, CHECKPOINTS } from '../data/courseData'
 import { useMissionFlags } from '../hooks/useMissionFlags'
 import { Compass, Sparkles, Lightbulb } from 'lucide-react'
@@ -30,17 +30,6 @@ export function Chapter3Heroes({ isCompleted, onComplete, onNext }) {
   return (
     <div className="space-y-8 animate-pop">
       {/* Header omitted: StepLayout provides the unified Step 1 title */}
-
-      <SectionJumpBar
-        items={[
-          { id: 'ch3-matchmaker', label: '🎯 帮我选 AI' },
-          { id: 'ch3-start', label: '💡 零成本起步' },
-          { id: 'ch3-cards', label: '🃏 工具卡牌' },
-          { id: 'chapter-footer', label: '✅ 通关任务' },
-        ]}
-        missions={missions}
-        isCompleted={isCompleted}
-      />
 
       <Eli5Box
         badge="小白选 AI 不迷路"

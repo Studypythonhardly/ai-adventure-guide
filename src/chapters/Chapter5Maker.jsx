@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Eli5Box, ChapterFooterNav, SectionJumpBar } from '../components/Eli5Card'
+import { Eli5Box, ChapterFooterNav } from '../components/Eli5Card'
 import { PersonalBoardGuide } from '../components/PersonalBoardGuide'
 import { BOARD_PRESETS, VIBE_PROJECTS, VIBE_THEMES, generateStandaloneHTML } from '../data/vibeTemplates'
 import { celebrate, copyText } from '../lib/browser'
@@ -215,16 +215,6 @@ export function Chapter5Maker({ isCompleted, onComplete, onNext }) {
       <div className="pb-1">
         <h2 className="text-xl sm:text-2xl font-bold text-[#1E1B18]">零代码造物：4 步聊出并下载自己的看板工具</h2>
       </div>
-
-      <SectionJumpBar
-        items={[
-          { id: 'ch5-board-guide', label: '📊 4步聊出个人看板' },
-          { id: 'ch5-studio', label: '🛠️ 在线定制并下载' },
-          { id: 'chapter-footer', label: '✅ 通关任务' },
-        ]}
-        missions={missions}
-        isCompleted={isCompleted}
-      />
 
       <PersonalBoardGuide
         onJumpToStudio={() => {

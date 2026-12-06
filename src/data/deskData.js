@@ -13,7 +13,7 @@ export const DESK_ITEMS_BY_ROLE = {
       kind: 'phone',
       title: '项目工作群聊',
       badge: '群消息整理',
-      previewLines: ['200 条项目群消息', '需求变更、排期与待确认事项', '提炼决议和负责人'],
+      previewLines: ['张总：“周三前把报价改成含税，客户等着”', '林悦：“文案我明晚前给，差 2 张图谁补？”', '陈工：“上线定周四 18:00，别再改范围了”'],
       stamp: '决议已整理',
       resultTitle: '项目群聊决议摘要',
       resultRows: [
@@ -29,7 +29,7 @@ export const DESK_ITEMS_BY_ROLE = {
       kind: 'receipt',
       title: '项目会议速记',
       badge: '会议纪要',
-      previewLines: ['周例会 · 6 月 12 日', '讨论：版本范围与交付时间', '记录：原始速记 18 行'],
+      previewLines: ['周例会 · 6 月 12 日 · 18 行速记', '“首版先上登录、导出，图表下周补”', '联调周五 16:00 · 陈工负责'],
       stamp: '纪要草稿',
       resultTitle: '会议决议与待办',
       resultRows: [
@@ -45,7 +45,7 @@ export const DESK_ITEMS_BY_ROLE = {
       kind: 'excel',
       title: '业务数据明细表',
       badge: '数据分析',
-      previewLines: ['本周渠道明细 · 126 行', '访问量、咨询数、成交数', '找出变化与异常'],
+      previewLines: ['华东大区  142 万  +14%', '华南大区  89 万  -38%', '缺失记录  3 行未填来源'],
       stamp: '分析草稿',
       resultTitle: '本周渠道数据摘要',
       resultRows: [
@@ -61,7 +61,7 @@ export const DESK_ITEMS_BY_ROLE = {
       kind: 'contract',
       title: '供应商合作协议',
       badge: '合同审阅',
-      previewLines: ['采购与服务合作约定', '交付、验收、付款节点', '标出需人工确认条款'],
+      previewLines: ['第 14 条：验收合格后 90 个工作日内付款', '第 19 条：提前解约需赔总额 30% 违约金', '第 22 条：乙方可单方终止，已付款不退'],
       stamp: '审阅清单',
       resultTitle: '协议重点核对项',
       resultRows: [
@@ -76,7 +76,7 @@ export const DESK_ITEMS_BY_ROLE = {
   finance: [
     {
       id: 'expense-receipt', kind: 'receipt', title: '报销小票核对', badge: '票据核验',
-      previewLines: ['差旅报销 · 12 张票据', '日期、金额与报销单逐项核对', '标记缺票和重复项'], stamp: '核对结果',
+      previewLines: ['差旅机票 · 华东  ¥4,260', '住宿发票 #0419  ¥3,280（疑似重复）', '打车票 6 张 · 合计 ¥486'], stamp: '核对结果',
       resultTitle: '报销单差异清单',
       resultRows: [
         { text: '金额不一致', metric: '2 笔待核', highlight: true },
@@ -88,7 +88,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'june-expenses', kind: 'excel', title: '6 月费用超支明细', badge: '费用分析',
-      previewLines: ['部门预算执行表 · 6 月', '预算、实际与去年同期', '定位超支科目和波动'], stamp: '差异分析',
+      previewLines: ['市场部差旅  ¥82,400 / 预算 ¥70,000', '软件订阅  ¥18,600  环比 +22%', '华东销售招待  ¥12,800  超预算 18%'], stamp: '差异分析',
       resultTitle: '6 月费用偏差摘要',
       resultRows: [
         { text: '差旅费', metric: '超预算 12%', highlight: true },
@@ -100,7 +100,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'payment-invoice-contract', kind: 'contract', title: '付款与开票合同审查', badge: '合同核对',
-      previewLines: ['服务采购合同 · 付款条款', '付款节点、发票类型与税率', '核对合同与申请单'], stamp: '审查要点',
+      previewLines: ['第 6 条：验收后 30 日内支付全款', '专票税率 13% · 合同金额 ¥68,000', '收款户名与申请单不一致'], stamp: '审查要点',
       resultTitle: '付款开票核对清单',
       resultRows: [
         { text: '付款节点', metric: '验收后 30 日', highlight: true },
@@ -112,7 +112,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'monthly-brief', kind: 'phone', title: '月度经营简报草稿', badge: '经营简报',
-      previewLines: ['经营数据 · 6 月', '收入、费用与回款进度', '提炼结论和需补数据'], stamp: '简报初稿',
+      previewLines: ['6 月营收 ¥286 万 · 环比 +4.8%', '应收账款 ¥73 万 · 到期未回 ¥18 万', '市场费 ¥21.6 万 · 较预算 +12%'], stamp: '简报初稿',
       resultTitle: '月度经营简报提纲',
       resultRows: [
         { text: '收入变化', metric: '环比 +4.8%', highlight: true },
@@ -126,7 +126,7 @@ export const DESK_ITEMS_BY_ROLE = {
   sales: [
     {
       id: 'lead-chat', kind: 'phone', title: '客户跟进聊天记录', badge: '跟进提炼',
-      previewLines: ['客户沟通记录 · 3 次', '需求、预算与决策时间', '整理下一步跟进动作'], stamp: '跟进摘要',
+      previewLines: ['周经理：“预算 30 万内，月底前要上线”', '采购：“先发 2 家门店试用报价”', '王工：“接口文档周四给，别算进实施费”'], stamp: '跟进摘要',
       resultTitle: '客户跟进要点',
       resultRows: [
         { text: '核心需求', metric: '缩短交付周期', highlight: true },
@@ -138,7 +138,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'pipeline-sheet', kind: 'excel', title: '销售跟进与回款表', badge: '销售复盘',
-      previewLines: ['本月商机清单 · 48 条', '阶段、预计金额、跟进日期', '检查逾期与停滞商机'], stamp: '商机盘点',
+      previewLines: ['启明科技  ¥48 万 · 14 天未跟进', '嘉禾门店  方案阶段  预计 6/28 签', '回款日期空白  3 条 · 负责人待填'], stamp: '商机盘点',
       resultTitle: '本月商机跟进提示',
       resultRows: [
         { text: '超 14 天未跟进', metric: '6 条', highlight: true },
@@ -150,7 +150,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'quote-terms', kind: 'contract', title: '报价单与采购条款', badge: '报价核对',
-      previewLines: ['客户报价与采购需求', '数量、规格、交付与付款', '找出前后不一致项'], stamp: '报价检查',
+      previewLines: ['报价单：A 型传感器 200 台 · ¥380/台', '采购单：A 型传感器 240 台 · 6 月 30 日到货', '付款条款：验收后 60 日 · 报价有效 7 天'], stamp: '报价检查',
       resultTitle: '报价提交前核对',
       resultRows: [
         { text: '交付周期', metric: '两处表述不同', highlight: true },
@@ -162,7 +162,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'visit-notes', kind: 'receipt', title: '客户拜访记录', badge: '拜访纪要',
-      previewLines: ['现场拜访 · 6 月 18 日', '客户关注点与现场反馈', '整理承诺事项和责任人'], stamp: '拜访纪要',
+      previewLines: ['6/18 苏州拜访 · 采购李女士', '“样机 3 台周五送到，先别开正式单”', '需补案例 PDF · 现场答复：周四前发'], stamp: '拜访纪要',
       resultTitle: '客户拜访待办',
       resultRows: [
         { text: '补充案例', metric: '周四·销售' , highlight: true },
@@ -176,7 +176,7 @@ export const DESK_ITEMS_BY_ROLE = {
   admin: [
     {
       id: 'event-chat', kind: 'phone', title: '活动筹备群消息', badge: '事项汇总',
-      previewLines: ['年中员工活动筹备群', '场地、人数、物料与分工', '提炼最终安排'], stamp: '筹备清单',
+      previewLines: ['小周：“签到台改到东门，9:30 开始”', '许主管：“盒饭按 86 人订，留 5 份素餐”', '物业：“投影线自带，会议室没有 HDMI”'], stamp: '筹备清单',
       resultTitle: '活动筹备确认事项',
       resultRows: [
         { text: '场地布置', metric: '周五 15:00', highlight: true },
@@ -188,7 +188,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'supplies-sheet', kind: 'excel', title: '办公用品申领台账', badge: '台账整理',
-      previewLines: ['部门申领 · 本月 37 条', '品名、数量、申领人与审批', '检查重复及未审批记录'], stamp: '台账检查',
+      previewLines: ['A4 纸 · 市场部申领 12 箱 · 待主管审批', '无线鼠标 3 个 · 张宁 · 6 月 20 日', '硒鼓库存 2 个 · 低于安全线 5 个'], stamp: '台账检查',
       resultTitle: '用品申领待处理项',
       resultRows: [
         { text: '审批未完成', metric: '4 条', highlight: true },
@@ -200,7 +200,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'service-agreement', kind: 'contract', title: '会议场地服务协议', badge: '条款核对',
-      previewLines: ['会议室租用与配套服务', '人数、设备、取消与退款', '标记执行前待确认项'], stamp: '协议要点',
+      previewLines: ['第 8 条：取消须提前 5 日，逾期不退', '会议室 80 人 · 投影与 2 支无线麦克风', '第 12 条：超时每 30 分钟加收 ¥600'], stamp: '协议要点',
       resultTitle: '场地协议确认清单',
       resultRows: [
         { text: '设备清单', metric: '需书面确认', highlight: true },
@@ -212,7 +212,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'meeting-minutes', kind: 'receipt', title: '行政例会待办纪要', badge: '待办整理',
-      previewLines: ['行政周会 · 6 月 20 日', '维修、访客与会议室安排', '按负责人拆分行动项'], stamp: '待办清单',
+      previewLines: ['空调 3F 仍漏水 · 王师傅今天 17:00 到', '周三 14:00 访客 4 位 · 前台准备临时证', '302 会议室 HDMI 转接头缺 1 个'], stamp: '待办清单',
       resultTitle: '行政例会行动项',
       resultRows: [
         { text: '空调报修', metric: '今日·王师傅', highlight: true },
@@ -226,7 +226,7 @@ export const DESK_ITEMS_BY_ROLE = {
   ops: [
     {
       id: 'service-feedback', kind: 'receipt', title: '服务反馈与客诉记录', badge: '反馈归类',
-      previewLines: ['本周服务反馈 · 32 条', '问题类型、发生时段与门店', '归类并标出高优先级'], stamp: '反馈摘要',
+      previewLines: ['滨江店 12:40：“等了 28 分钟还没上菜”', '城西店 · 周二 19:10 · 空调停机 40 分钟', '退款工单 #7841 · ¥268 · 尚未回访'], stamp: '反馈摘要',
       resultTitle: '服务问题优先清单',
       resultRows: [
         { text: '重复出现问题', metric: '等待时间', highlight: true },
@@ -238,7 +238,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'weekly-operations', kind: 'excel', title: '每周运营数据表', badge: '周报分析',
-      previewLines: ['门店运营指标 · 7 天', '客流、等待、服务完成率', '发现异常时段与门店'], stamp: '周报提纲',
+      previewLines: ['滨江店周六客流 1,284  · 环比 +19%', '城西店平均等候 28 分钟  · +11 分钟', '缺报门店 1 家 · 南站店周三数据'], stamp: '周报提纲',
       resultTitle: '本周运营观察',
       resultRows: [
         { text: '周末等待时长', metric: '高于均值', highlight: true },
@@ -250,7 +250,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'vendor-service-contract', kind: 'contract', title: '外包服务执行协议', badge: '履约核查',
-      previewLines: ['日常服务外包约定', '服务频次、验收与扣款标准', '对照现场执行问题'], stamp: '履约核对',
+      previewLines: ['第 4 条：工作日每日清洁 2 次', '第 9 条：投诉 30 分钟内到场处理', '第 11 条：漏做一次扣款 ¥800'], stamp: '履约核对',
       resultTitle: '服务协议执行要点',
       resultRows: [
         { text: '服务频次', metric: '周末未明确', highlight: true },
@@ -262,7 +262,7 @@ export const DESK_ITEMS_BY_ROLE = {
     },
     {
       id: 'shift-notes', kind: 'phone', title: '交接班工作记录', badge: '交接提炼',
-      previewLines: ['晚班交接 · 6 月 21 日', '未完成事项、设备与现场问题', '生成下一班检查清单'], stamp: '交接清单',
+      previewLines: ['晚班 · 6 月 21 日 · 22:40', '冷柜温度 9°C，已转移 3 箱酸奶', '小陈：“维修电话打了，明早 8 点再催”'], stamp: '交接清单',
       resultTitle: '下一班优先检查项',
       resultRows: [
         { text: '设备报修进度', metric: '先联系维修', highlight: true },

@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Eli5Box, ChapterFooterNav, SectionJumpBar } from '../components/Eli5Card'
+import { Eli5Box, ChapterFooterNav } from '../components/Eli5Card'
 import { PROMPT_SCENARIOS, PROMPT_DIAGNOSIS } from '../data/courseData'
 import { copyText } from '../lib/browser'
 import { useMissionFlags } from '../hooks/useMissionFlags'
-import { Copy, Check, Wand2, Sparkles, Stethoscope, CheckCircle2, XCircle } from 'lucide-react'
+import { Copy, Check, Wand2, Sparkles, CheckCircle2, XCircle } from 'lucide-react'
 
 const BLOCK_META = [
   { key: 'role', label: '🎭 角色 (Role)', short: '角色', desc: '告诉 AI 扮演谁', color: '#8B5CF6' },
@@ -106,25 +106,14 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
   }
 
   const missions = [
-    { id: 'alchemy', label: '在“咒语炼金工坊”把 4 块魔法积木全部点亮', done: Boolean(flags.alchemy) },
-    { id: 'skill', label: '点击切换体验另一张「AI Skill 技能卡带」', done: Boolean(flags.skill) },
-    { id: 'diagnosis', label: '在“咒语急诊室”诊断对全部 3 道病例题', done: Boolean(flags.diagnosis) },
+    { id: 'alchemy', label: '在“四要素提问对照台”把 4 个提问要素全部点亮', done: Boolean(flags.alchemy) },
+    { id: 'skill', label: '点击切换体验另一张「可复用工作流（Skill）」', done: Boolean(flags.skill) },
+    { id: 'diagnosis', label: '在“常见提问诊断”答对全部 3 道病例题', done: Boolean(flags.diagnosis) },
   ]
 
   return (
     <div className="space-y-8 animate-pop">
       {/* Header omitted: StepLayout provides the unified Step 2 title */}
-
-      <SectionJumpBar
-        items={[
-          { id: 'ch4-alchemy', label: '✨ 咒语炼金工坊' },
-          { id: 'ch4-rag', label: '📖 开卷 vs 闭卷' },
-          { id: 'ch4-clinic', label: '🩺 咒语急诊室' },
-          { id: 'ch4-skill', label: '🧩 AI 技能包' },
-        ]}
-        missions={missions}
-        isCompleted={isCompleted}
-      />
 
       <Eli5Box
         badge="打破误解"
@@ -138,8 +127,8 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
       {/* Interactive Prompt Alchemy Lab */}
       <section id="ch4-alchemy" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-xl font-black text-[#1E1B2E]">✨ 咒语炼金工坊 · 点亮 4 块积木对比效果</h2>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="咒语场景">
+          <h2 className="text-xl font-black text-[#1E1B2E]">四要素提问对照台 · 点亮 4 个提问要素对比效果</h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="提问场景">
             {PROMPT_SCENARIOS.map((sc, i) => (
               <button
                 type="button"
@@ -164,7 +153,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
         {/* 4 Lego Switches */}
         <div className="space-y-3">
           <div className="flex items-center justify-between flex-wrap gap-2">
-            <span className="text-xs font-black text-[#595470]">👇 点击开关，给你的提问加上“魔法积木”：</span>
+            <span className="text-xs font-black text-[#595470]">👇 点击开关，给你的提问补充要素：</span>
             <div className="flex gap-2">
               <button
                 type="button"
@@ -244,7 +233,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
             </div>
             <div className="text-xs text-[#C7D2FE]">
               {activeCount === 0
-                ? '😴 这样问太笼统啦！试着点亮上面几个积木块看看变化！'
+                ? '😴 这样问太笼统啦！试着点亮上面几个提问要素看看变化！'
                 : activeCount < 4
                 ? '🚀 越来越清楚了！再把剩下积木点亮试试！'
                 : '🔥 四要素齐全！复制这段话发给任何 AI 都能直接出好结果！'}
@@ -277,7 +266,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
       <section id="ch4-rag" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A24]">📖 开卷 vs 闭卷：30 秒看懂 RAG</h2>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1A1A24]">开卷 vs 闭卷：30 秒看懂 RAG</h2>
             <p className="mt-2 text-sm text-[#525066] leading-relaxed">同一个私人问题，唯一的区别是有没有把内部规定交给 AI 参考。</p>
           </div>
           <button
@@ -309,7 +298,7 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
       {/* Interactive Lab 4B: Prompt Diagnosis Clinic */}
       <section id="ch4-clinic" className="scroll-mt-32 card-playful p-5 sm:p-7 space-y-5">
         <h2 className="text-xl font-black text-[#1E1B2E] flex items-center gap-2">
-          <Stethoscope className="w-5 h-5 text-[#FF6B57]" aria-hidden="true" /> 咒语急诊室：这 3 句提问分别最缺哪一块？
+          常见提问诊断：这 3 句提问分别最缺哪一项？
         </h2>
 
         <div className="space-y-4">
@@ -403,22 +392,22 @@ export function Chapter4Prompt({ isCompleted, onComplete, onNext }) {
         </div>
       </section>
 
-      {/* Interactive AI Skill Cartridge Playground */}
+      {/* Interactive AI Skill Workflow Playground */}
       <section id="ch4-skill" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-gradient-to-br from-[#EEF0FF] via-[#FFFFFF] to-[#E8FBF3] space-y-5">
         <div>
           <span className="inline-block px-3 py-1 rounded-full bg-[#1E1B2E] text-white text-xs font-black mb-1.5">
-            🧩 进阶必懂：AI Skill（技能包）
+            进阶必懂：AI Skill（可复用工作流）
           </span>
           <h2 className="text-xl sm:text-2xl font-black text-[#1E1B2E]">
-            每次都要重写一大段要求太累？给 AI 插上「Skill 技能卡带」！
+            每次都要重写一大段要求太累？用可复用工作流（Skill）！
           </h2>
           <p className="text-xs sm:text-sm text-[#45405C] mt-1 leading-relaxed">
-            <strong>🧸 一句话秒懂：</strong>如果说 Prompt 是你每次临时口头交代要求，那 <strong>Skill（技能包）</strong> 就像游戏机里的<strong>专业卡带</strong>——把你最满意的工作步骤（SOP）、模板和脚本打包存好，以后只需说一句大白话，AI 就会按固定标准干活！
+            <strong>一句话说明：</strong>如果说 Prompt 是你每次临时口头交代要求，那 <strong>Skill（可复用工作流）</strong> 就是把你最满意的工作步骤（SOP）、模板和脚本打包存好，以后只需说一句清晰的要求，AI 就会按固定标准干活！
           </p>
         </div>
 
-        {/* Clickable Skill Cartridges */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="技能卡带选择">
+        {/* Clickable Reusable Workflows */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="可复用工作流选择">
           {SKILL_CARTRIDGES.map((sk) => {
             const selected = activeSkillId === sk.id
             return (

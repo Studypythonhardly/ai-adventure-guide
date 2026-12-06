@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Eli5Box, CheckpointQuiz, ChapterFooterNav, SectionJumpBar } from '../components/Eli5Card'
+import { Eli5Box, CheckpointQuiz, ChapterFooterNav } from '../components/Eli5Card'
 import { PelicanBikeStage } from '../components/PelicanBikeStage'
 import {
   RIEMANN_TIMELINE,
@@ -45,17 +45,6 @@ export function Chapter2Breakthroughs({ isCompleted, onComplete, onNext }) {
       <div className="pb-1">
         <h2 className="text-xl sm:text-2xl font-bold text-[#1E1B18]">能力边界实测：AI 进化有多快，又有哪些短板？</h2>
       </div>
-
-      <SectionJumpBar
-        items={[
-          { id: 'ch2-riemann', label: '📐 黎曼猜想' },
-          { id: 'ch2-pelican', label: '🚲 3D 鹈鹕' },
-          { id: 'ch2-limits', label: '⚖️ 能力与边界' },
-          { id: 'ch2-quiz', label: '🎮 真假挑战' },
-        ]}
-        missions={missions}
-        isCompleted={isCompleted}
-      />
 
       {/* Featured Case: Riemann Hypothesis Nov 2026 */}
       <section id="ch2-riemann" className="scroll-mt-32 card-playful p-5 sm:p-7 bg-gradient-to-br from-[#FEF6E4] via-[#FFFFFF] to-[#EEF0FF] space-y-5">

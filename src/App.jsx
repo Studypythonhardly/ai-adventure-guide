@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Check, ChevronDown, Copy, Menu, Search, X } from 'lucide-react'
 import { HomeView } from './chapters/HomeView'
-import { GlossaryDrawer } from './components/GlossaryDrawer'
+import GlossaryPage from './chapters/GlossaryPage'
 import { PageUpgradeMotion } from './components/PageUpgradeMotion'
 import { StepLayout } from './components/StepLayout'
 import { loadState, saveState } from './lib/progress'
@@ -16,7 +16,10 @@ const Chapter5Maker = lazy(() => import('./chapters/Chapter5Maker'))
 const Chapter6Glossary = lazy(() => import('./chapters/Chapter6Glossary'))
 const UseCaseLibrary = lazy(() => import('./chapters/UseCaseLibrary'))
 
-const ROUTES = ['home', 'step1', 'step2', 'step3', 'step4', 'ask', 'verify', 'build', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'cases']
+const ROUTES = [
+  'home', 'step1', 'step2', 'step3', 'step4', 'ask', 'verify', 'build',
+  'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'cases', 'glossary',
+]
 const LEGACY_ROUTE_MAP = {
   ch3: 'step1',
   ask: 'step2',
@@ -43,6 +46,7 @@ const PAGE_TITLES = {
   step2: '第二步：把要求说清楚 · AI 实战办公桌',
   step3: '第三步：用得稳不翻车 · AI 实战办公桌',
   step4: '第四步：做页面和小工具 · AI 实战办公桌',
+  glossary: 'AI 专业词搜索库 · AI 实战办公桌',
 }
 
 function PageLoading() {
@@ -54,7 +58,6 @@ function App() {
   const activeId = LEGACY_ROUTE_MAP[routeId] || routeId
   const [progressState, setProgressState] = useState(loadState)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [glossaryOpen, setGlossaryOpen] = useState(false)
   const [selectedPrompt, setSelectedPrompt] = useState('')
   const [promptCopied, setPromptCopied] = useState(false)
   const [showTemplates, setShowTemplates] = useState(false)
@@ -135,8 +138,10 @@ function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`text-[15px] cursor-pointer transition-colors ${
-                  activeId === item.id ? 'font-semibold text-[#2C5545]' : 'text-[#625A50] hover:text-[#1E1B18]'
+                className={`px-3 py-1.5 rounded-lg text-[15px] cursor-pointer transition-colors ${
+                  activeId === item.id
+                    ? 'font-semibold bg-[#2C5545] text-[#F7F4EC] shadow-xs'
+                    : 'font-medium text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'
                 }`}
               >
                 {item.label}
@@ -147,10 +152,15 @@ function App() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setGlossaryOpen(true)}
-              className="px-3 py-1.5 rounded-lg bg-[#FDFBF7] hover:bg-[#EAE3D5] border border-[#DDD5C7] text-xs sm:text-sm font-medium text-[#1E1B18] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              onClick={() => handleNavigate('glossary')}
+              aria-current={activeId === 'glossary' ? 'page' : undefined}
+              className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                activeId === 'glossary'
+                  ? 'font-semibold bg-[#2C5545] text-[#F7F4EC] shadow-xs'
+                  : 'font-medium bg-[#FDFBF7] border border-[#DDD5C7] text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'
+              }`}
             >
-              <Search className="w-3.5 h-3.5 text-[#2C5545]" aria-hidden="true" />
+              <Search className={`w-3.5 h-3.5 ${activeId === 'glossary' ? 'text-[#F7F4EC]' : 'text-[#2C5545]'}`} aria-hidden="true" />
               <span>术语搜索</span>
             </button>
 
@@ -176,17 +186,26 @@ function App() {
                 key={item.id}
                 type="button"
                 onClick={() => handleNavigate(item.id)}
-                className={`py-3 text-left font-medium ${activeId === item.id ? 'text-[#2C5545]' : 'text-[#1E1B18]'}`}
+                className={`rounded-lg px-3 py-3 text-left text-[15px] cursor-pointer transition-colors ${activeId === item.id ? 'font-semibold bg-[#2C5545] text-[#F7F4EC]' : 'font-medium text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'}`}
               >
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => handleNavigate('glossary')}
+              aria-current={activeId === 'glossary' ? 'page' : undefined}
+              className={`rounded-lg px-3 py-3 text-left text-[15px] cursor-pointer transition-colors ${activeId === 'glossary' ? 'font-semibold bg-[#2C5545] text-[#F7F4EC]' : 'font-medium text-[#5E574D] hover:bg-[#EAE3D5]/80 hover:text-[#1E1B18]'}`}
+            >
+              术语搜索
+            </button>
           </nav>
         )}
       </header>
 
       <main id="main-content" className="min-h-[calc(100vh-70px)]" tabIndex={-1}>
         {activeId === 'home' && <HomeView onNavigate={handleNavigate} completedChapters={completedChapters} />}
+        {activeId === 'glossary' && <GlossaryPage onBack={() => handleNavigate('home')} />}
 
         {activeId === 'step1' && (
           <StepLayout
@@ -195,7 +214,7 @@ function App() {
             goal="不用先啃技术原理。按你手头的日常工作一秒挑出最顺手的 AI 工具，并免费零成本开始第一次对话。"
             next={{ id: 'step2', label: '把要求说清楚' }}
             onNavigate={handleNavigate}
-            onOpenGlossary={() => setGlossaryOpen(true)}
+            onOpenGlossary={() => handleNavigate('glossary')}
           >
             <Suspense fallback={<PageLoading />}>
               <Chapter3Heroes {...chapterProps('ch3')} />
@@ -211,7 +230,7 @@ function App() {
             prev={{ id: 'step1', label: '选对工具' }}
             next={{ id: 'step3', label: '用得稳、不翻车' }}
             onNavigate={handleNavigate}
-            onOpenGlossary={() => setGlossaryOpen(true)}
+            onOpenGlossary={() => handleNavigate('glossary')}
           >
             {selectedPrompt && (
               <aside
@@ -285,7 +304,7 @@ function App() {
             prev={{ id: 'step2', label: '把要求说清楚' }}
             next={{ id: 'step4', label: '做页面和小工具' }}
             onNavigate={handleNavigate}
-            onOpenGlossary={() => setGlossaryOpen(true)}
+            onOpenGlossary={() => handleNavigate('glossary')}
           >
             <section className="rounded-xl bg-[#FDFBF7] border border-[#1E1B18]/10 p-5 sm:p-6 shadow-sm space-y-4">
               <h2 className="text-lg font-bold text-[#1E1B18]">遇到 AI 算错数、编造规定或答非所问时，照做这 3 步</h2>
@@ -346,7 +365,7 @@ function App() {
             goal="不用写代码，学会指挥 AI 把普通表格做成高定汇报页，并亲手定制、下载一个双击就能用的个人看板工具。"
             prev={{ id: 'step3', label: '用得稳、不翻车' }}
             onNavigate={handleNavigate}
-            onOpenGlossary={() => setGlossaryOpen(true)}
+            onOpenGlossary={() => handleNavigate('glossary')}
           >
             <PageUpgradeMotion />
             <Suspense fallback={<PageLoading />}>
@@ -356,7 +375,6 @@ function App() {
         )}
       </main>
 
-      <GlossaryDrawer open={glossaryOpen} onClose={() => setGlossaryOpen(false)} />
     </div>
   )
 }
