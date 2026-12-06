@@ -56,8 +56,8 @@ export function HomeView({ onNavigate, completedSteps = [], freeBrowse = false, 
   return (
     <div className="px-5 pt-8 sm:px-8 sm:pt-10">
       <section className="mx-auto max-w-5xl" aria-labelledby="desk-title">
-        <header className="mx-auto mb-8 max-w-4xl text-center sm:mb-10">
-          <h1 id="desk-title" className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#181512] sm:text-5xl lg:text-[56px]">
+        <header className="mx-auto mb-7 max-w-5xl text-center sm:mb-9">
+          <h1 id="desk-title" className="text-3xl font-extrabold leading-[1.16] tracking-tight text-[#181512] sm:text-4xl lg:text-[46px]">
             别只问一句，看 AI 怎么三轮把活干完
           </h1>
           <p className="mx-auto mt-4 max-w-3xl text-base leading-relaxed text-[#5D564E] sm:text-lg">
